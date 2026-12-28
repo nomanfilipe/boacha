@@ -1,0 +1,38 @@
+name: Publicar o site
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Montar o site enviado em partes
+        run: |
+          ls parte-* >/dev/null 2>&1 || exit 0
+          cat parte-* > /tmp/site.tar
+          echo "cda1fbfe81bb2937cb1a26d58f919dff7d4e8c16d63db9c136bd5c126d57661b  /tmp/site.tar" | sha256sum -c
+          tar xf /tmp/site.tar
+          git rm -q --cached parte-* && rm parte-*
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A site
+          git commit -qm "Site da Produtos Boachá"
+          git push
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4
