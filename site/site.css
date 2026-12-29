@@ -278,24 +278,23 @@ html{overflow-x:clip}.falar input.oculto{position:absolute;left:0;top:0;width:1p
   .revender h2{font-size:clamp(70px,7.4vw,124px)}.revender p{font-size:22px;margin:20px 0 30px}
 }
 
-/* ---------- v34: menu de produtos ---------- */
-.menu{overflow:hidden;z-index:1}
-.menu li{--lw:min(58vw,460px);--k:max(0,.24 - var(--p,1));position:relative;background:radial-gradient(circle at 82% 60%,rgba(255,255,255,.24),rgba(255,255,255,.08) 34%,rgba(255,255,255,0) 34.5%) var(--c)}
-.menu a{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:max(104px,14.4svh);padding:11px var(--g) 11px;color:var(--t);text-decoration:none}
-.menu li:first-child a{padding-top:84px}
-.m-n{font:400 min(calc(var(--lw)/var(--e)),13svh,27vw)/1.12 Anton,Impact,sans-serif;text-transform:uppercase;white-space:nowrap;width:max-content;padding-top:.04em;margin-bottom:-.02em;background:var(--f) 50% 45%/cover var(--t);-webkit-background-clip:text;background-clip:text;color:transparent}
-.m-d{font-weight:700;font-size:16px;line-height:1.3}
-.menu img{position:absolute;right:calc(var(--g)*.5);bottom:8px;width:auto;height:calc(100% - 2px);max-width:38vw;object-fit:contain;object-position:100% 100%;transform:translateX(calc(var(--k)*150%)) rotate(calc(var(--k)*30deg));filter:drop-shadow(5px 12px 11px rgba(20,0,10,.34))}
-.menu li:first-child img{height:calc(100% - 80px);bottom:4px}
-.menu a:focus-visible{outline-offset:-6px;outline-color:var(--t)}
-@media(min-width:900px) and (min-aspect-ratio:1/1){
-  .menu ul{display:grid;grid-template-columns:repeat(3,1fr)}
-  .menu li{--lw:min(27vw,62svh);background:radial-gradient(circle at 50% 84%,rgba(255,255,255,.26),rgba(255,255,255,.08) 52%,rgba(255,255,255,0) 52.4%) var(--c)}
-  .menu a,.menu li:first-child a{display:grid;grid-template:auto auto minmax(0,1fr)/100%;justify-items:center;height:max(340px,54svh);min-height:0;padding:28px 0 22px}
-  .menu li:nth-child(-n+3) a{height:max(400px,62svh);padding-top:86px}
-  .m-d{grid-row:1;font-size:19px}.m-n{grid-row:2;font-size:min(calc(var(--lw)/var(--e)),21svh)}
-  .menu img,.menu li:first-child img{position:relative;right:auto;bottom:auto;grid-row:3;height:112%;width:auto;max-width:86%;align-self:end;object-position:50% 100%;transform:translateY(calc(var(--k)*90%));transition:scale .3s}
-  .menu li.m-acai img{height:97%}
+/* ---------- menu de produtos: só letras, a fruta anda dentro delas ---------- */
+.menu{--lw:calc(100vw - 2*var(--g));background:#fff;overflow:hidden;z-index:1;padding:74px var(--g) 26px}
+.menu li{--k:max(0,.17 - var(--p,1));--fs:calc(var(--lw)/var(--e))}
+.menu li:nth-child(even){--l:-1}
+.menu a{display:flex;align-items:flex-end;width:max-content;gap:calc(var(--fs)*.07);font:400 var(--fs)/1 Anton,Impact,sans-serif;text-transform:uppercase;text-decoration:none;color:var(--t);white-space:nowrap;transform:translateX(calc(var(--k)*var(--l,1)*110%));transition:opacity .25s}
+.m-n{display:block;height:.98em;line-height:1.1;margin-right:-.02em;padding-right:.02em;background:var(--f) 50% calc(var(--y0) + var(--p,.5)*var(--y1))/112% auto var(--t);-webkit-background-clip:text;background-clip:text;color:transparent}
+.m-picoles .m-n{height:1.13em;line-height:1.4}
+.m-acai .m-n{height:1.26em;line-height:1.36}
+.m-z{display:block;font-size:.36em;line-height:1.532;margin-bottom:-0.325em}.m-z i{display:block;font-style:normal}.m-acai .m-z{margin-bottom:0.092em}.m-zero{padding-top:calc(var(--fs)*.06)}
+.menu a:active{opacity:.7}
+.menu a:focus-visible{outline-offset:2px}
+@media(min-width:700px){
+  .menu{--lw:min(calc(100vw - 2*var(--g)),158svh);padding:92px var(--g) 44px}
+  .menu ul{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;margin:0 auto;max-width:calc(var(--lw) + 4px)}
+  .menu li{--fs:calc(var(--lw)/var(--e2)*.995)}
+  .menu li:nth-child(odd){margin-right:calc(var(--fs)*.2)}
+  .menu li:nth-child(even){--l:1}.menu li:nth-child(odd){--l:-1}
 }
-@media(min-width:900px) and (hover:hover){.menu a:hover img{scale:1.05}}
-@media(prefers-reduced-motion:reduce){.menu img{transform:none!important;transition:none!important}}
+@media(hover:hover){.menu ul:hover a:not(:hover){opacity:.22}}
+@media(prefers-reduced-motion:reduce){.menu a{transform:none;transition:none}}
