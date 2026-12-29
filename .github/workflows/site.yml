@@ -36,3 +36,16 @@ jobs:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v4
+      - name: Avisar Bing e outros buscadores (IndexNow)
+        continue-on-error: true
+        run: |
+          sleep 20
+          python3 - <<'PY'
+          import json, re, urllib.request
+          site = 'https://produtosboacha.com.br'
+          chave = 'b0ac4a7e5f3d4c1e9a6d2f8c7b1e0d35'
+          urls = re.findall(r'<url><loc>(.*?)</loc>', open('site/sitemap.xml', encoding='utf-8').read())
+          corpo = json.dumps({'host': 'produtosboacha.com.br', 'key': chave, 'keyLocation': f'{site}/{chave}.txt', 'urlList': urls}).encode()
+          r = urllib.request.urlopen(urllib.request.Request('https://api.indexnow.org/indexnow', corpo, {'Content-Type': 'application/json; charset=utf-8'}), timeout=30)
+          print(r.status, len(urls), 'enderecos enviados')
+          PY
