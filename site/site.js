@@ -833,7 +833,7 @@ $$('.falar form').forEach((f) => f.addEventListener('submit', async (e) => {
     foi = r.ok && String(j.success) === 'true';
   } catch (x) {}
   bt.disabled = false; bt.textContent = nome; ok.hidden = false;
-  ok.textContent = foi ? 'Mensagem enviada. A gente responde em breve.' : 'Não deu para enviar agora. Tente de novo ou ligue para (33) 3320-5010.';
+  ok.textContent = foi ? 'Mensagem enviada. A gente responde em breve.' : 'Não deu para enviar agora. Tente de novo ou chame a gente no Instagram, @boachaoficial.';
   if (foi) f.reset();
 }));
 
