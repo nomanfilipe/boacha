@@ -21,7 +21,7 @@ function pin(sel, len, draw) {
 // Seções soltas que só precisam saber quanto já passou pela tela (--p de 0 a 1)
 const soltas = $$('[data-p]').map((el) => ({ el, p: 0, goal: 0 }));
 const fala = $('.falar');
-const corridas = $$('main > section:not(.preso):not(.roda)');
+const corridas = $$('main > section:not(.preso):not(.roda), .insta');
 function read() {
   const H = innerHeight;
   document.body.classList.toggle('form', fala.getBoundingClientRect().top < 90);
@@ -405,174 +405,163 @@ function filme(sel, o) {
 }
 // ---------- Roda de sabores: arrasta e o próximo produto entra girando ----------
 const PICOLES = [
-  {"linha":"Natural do Brasil","n":"acerola","nome":"Acerola","tipo":"Picolé de fruta","c":"#f5c81e","t":"#a60f1d","foto":"f18","ing":[["aca2",-0.52,0.2,0.25,-18,1],["aca4",0.42,-0.36,0.17,24,0],["aca1",0.47,0.3,0.2,12,0]],"frase":["ONDE A","FRUTA","É FRUTA"]},
+  {"linha":"Natural do Brasil","n":"acerola","nome":"Acerola","tipo":"Picolé de fruta","c":"#f5c81e","t":"#a60f1d","foto":"f18","ing":[["aca2",-0.52,0.2,0.25,-18,1],["aca4",0.42,-0.36,0.17,24,0],["aca1",0.47,0.3,0.2,12,0]],"frase":["ONDE A","FRUTA","É FRUTA"],"veu":0.15},
   {"linha":"Natural do Brasil","n":"abacate","nome":"Abacate","tipo":"Picolé de abacate ao leite","c":"#5b2a1c","t":"#dbe8a0","ing":[["abt1",-0.38,-0.06,0.36,-14,1],["abt2",0.4,0.2,0.32,16,1],["abt2",0.38,-0.24,0.2,120,0],["abt1",-0.34,0.28,0.17,70,1]]},
   {"linha":"Natural do Brasil","n":"acai","nome":"Açaí","tipo":"Picolé de fruta","c":"#cfe04a","t":"#3b1030","foto":"f24","ing":[["aco2",-0.42,0.02,0.17,0,1],["aco1",0.4,-0.26,0.11,60,0],["aco3",0.43,0.26,0.15,-40,1],["aco3",-0.4,-0.25,0.09,120,0]]},
   {"linha":"Natural do Brasil","n":"acaib","nome":"Açaí com banana","tipo":"Picolé de fruta","c":"#ffd94a","t":"#4a1840","foto":"f24","par":["AÇAÍ","BANANA"],"ing":[["ban2",-0.43,0.02,0.22,-14,1],["aco2",0.42,0.24,0.15,20,1],["aco1",0.4,-0.25,0.1,60,0],["ban2",-0.4,-0.24,0.14,40,0]]},
   {"linha":"Natural do Brasil","n":"banana","nome":"Banana","tipo":"Picolé de fruta","c":"#0f6b4a","t":"#ffe37a","foto":"f28","ing":[["ban1",-0.42,0.02,0.38,-12,1],["ban2",0.43,-0.22,0.17,30,0],["ban2",0.42,0.25,0.22,-20,1]]},
   {"linha":"Natural do Brasil","n":"cupuacu","nome":"Cupuaçu","tipo":"Picolé de fruta","c":"#7a3b1d","t":"#fff1cf","par":["CUPU","AÇU"]},
-  {"linha":"Natural do Brasil","n":"graviola","nome":"Graviola","tipo":"Picolé de fruta","c":"#f2b8c6","t":"#1f7a3a","foto":"f38","par":["GRAVI","OLA"],"ing":[["gra1",0.42,0.24,0.36,8,1],["gra1",-0.43,-0.16,0.22,150,0]]},
-  {"linha":"Natural do Brasil","n":"jabuticaba","nome":"Jabuticaba","tipo":"Picolé de fruta","c":"#bfe3d2","t":"#3a0f1f","foto":"f35","par":["JABUTI","CABA"],"ing":[["jab1",-0.43,0.02,0.21,0,1],["jab2",0.42,-0.25,0.14,40,0],["jab1",0.43,0.27,0.16,120,1]]},
-  {"linha":"Natural do Brasil","n":"melancia","nome":"Melancia com limão","tipo":"Picolé de fruta","c":"#1c6b3c","t":"#ff8d7d","foto":"f33","par":["MELANCIA","LIMÃO"],"ing":[["mel1",-0.43,0.02,0.36,-10,1],["lin3",0.42,-0.24,0.18,20,0],["lin2",0.43,0.27,0.17,0,1]]},
-  {"linha":"Frutas","n":"abacaxi","nome":"Abacaxi","tipo":"Picolé de fruta","c":"#1f49b6","t":"#ffd94a","foto":"f27","ing":[["abx1",-0.39,0.0,0.6,-10,1],["abx2",0.41,0.16,0.28,12,1],["abx2",0.38,-0.25,0.16,60,0]]},
+  {"linha":"Natural do Brasil","n":"graviola","nome":"Graviola","tipo":"Picolé de fruta","c":"#ffe08a","t":"#1f7a3a","foto":"f38","par":["GRAVI","OLA"],"ing":[["gra1",0.42,0.24,0.36,8,1],["gra1",-0.43,-0.16,0.22,150,0]],"veu":0.45},
+  {"linha":"Natural do Brasil","n":"jabuticaba","nome":"Jabuticaba","tipo":"Picolé de fruta","c":"#bfe3d2","t":"#3a0f1f","foto":"f35","par":["JABUTI","CABA"],"ing":[["jab1",-0.43,0.02,0.21,0,1],["jab2",0.42,-0.25,0.14,40,0],["jab1",0.43,0.27,0.16,120,1]],"veu":0.25},
+  {"linha":"Natural do Brasil","n":"melancia","nome":"Melancia com limão","tipo":"Picolé de fruta","c":"#1c6b3c","t":"#ff8d7d","foto":"f33","par":["MELANCIA","LIMÃO"],"ing":[["mel1",-0.43,0.02,0.36,-10,1],["lin3",0.42,-0.24,0.18,20,0],["lin2",0.43,0.27,0.17,0,1]],"veu":0.1},
+  {"linha":"Frutas","n":"abacaxi","nome":"Abacaxi","tipo":"Picolé de fruta","c":"#1f49b6","t":"#ffd94a","foto":"f27","ing":[["abx1",-0.39,0.0,0.6,-10,1],["abx2",0.41,0.16,0.28,12,1],["abx2",0.38,-0.25,0.16,60,0]],"veu":0.3},
   {"linha":"Frutas","n":"abacaxih","nome":"Abacaxi com hortelã","tipo":"Picolé de fruta","c":"#c9ecd6","t":"#0f5c3b","foto":"f42","par":["ABACAXI","HORTELÃ"],"ing":[["abx1",-0.38,-0.11,0.56,-10,1],["abx2",0.4,0.18,0.28,12,1],["hor1",0.38,-0.2,0.24,-12,1],["hor1",-0.24,0.13,0.13,24,1]]},
-  {"linha":"Frutas","n":"coco","nome":"Coco","tipo":"Picolé de fruta","c":"#2f9ad6","t":"#ffffff","foto":"f14","ing":[["coc1",-0.42,0.02,0.32,-16,1],["coc1",0.42,-0.24,0.24,160,0]]},
+  {"linha":"Frutas","n":"coco","nome":"Coco","tipo":"Picolé de fruta","c":"#3b1a5e","t":"#ffffff","foto":"f14","ing":[["coc1",-0.42,0.02,0.32,-16,1],["coc1",0.42,-0.24,0.24,160,0]],"veu":0.1},
   {"linha":"Frutas","n":"goiaba","nome":"Goiaba","tipo":"Picolé de fruta","c":"#14613a","t":"#ff9aa8","foto":"f17","ing":[["goi2",0.44,0.24,0.33,14,1],["goi1",-0.43,-0.12,0.25,-24,0]]},
-  {"linha":"Frutas","n":"limao","nome":"Limão","tipo":"Picolé de fruta","c":"#f7a8b8","t":"#2c7a1f","foto":"f31","ing":[["lin2",-0.43,0.02,0.24,0,1],["lin3",0.42,-0.24,0.2,24,0],["lin2",0.43,0.28,0.17,90,1]]},
-  {"linha":"Frutas","n":"manga","nome":"Manga","tipo":"Picolé de fruta","c":"#c4202f","t":"#ffc25a","foto":"f1","ing":[["man1",-0.44,0.22,0.34,-14,1],["man1",0.45,-0.2,0.25,150,0]]},
-  {"linha":"Frutas","n":"maracuja","nome":"Maracujá","tipo":"Picolé de fruta","c":"#5b2a86","t":"#ffd23c","foto":"f32","par":["MARA","CUJÁ"],"ing":[["mar1",-0.43,0.02,0.32,-10,1],["mar1",0.44,-0.2,0.21,130,0]]},
+  {"linha":"Frutas","n":"limao","nome":"Limão","tipo":"Picolé de fruta","c":"#ffd9c2","t":"#2c7a1f","foto":"f31","ing":[["lin2",-0.43,0.02,0.24,0,1],["lin3",0.42,-0.24,0.2,24,0],["lin2",0.43,0.28,0.17,90,1]],"veu":0.45},
+  {"linha":"Frutas","n":"manga","nome":"Manga","tipo":"Picolé de fruta","c":"#1f49b6","t":"#ffc25a","foto":"f1","ing":[["man1",-0.44,0.22,0.34,-14,1],["man1",0.45,-0.2,0.25,150,0]]},
+  {"linha":"Frutas","n":"maracuja","nome":"Maracujá","tipo":"Picolé de fruta","c":"#5b2a86","t":"#ffd23c","foto":"f32","par":["MARA","CUJÁ"],"ing":[["mar1",-0.43,0.02,0.32,-10,1],["mar1",0.44,-0.2,0.21,130,0]],"veu":0.1},
   {"linha":"Frutas","n":"uva","nome":"Uva","tipo":"Picolé de fruta","c":"#cfe08a","t":"#3a1a5e","foto":"f44","ing":[["uvf1",-0.3,-0.32,0.32,-40,0],["uvc2",-0.38,0.02,0.6,8,1],["uvc2",0.42,0.1,0.5,-14,1],["uvf1",0.36,-0.26,0.24,30,0]]},
   {"linha":"Sabores Reais","n":"queijo","nome":"Queijo minas","tipo":"Doce mineiro no palito","c":"#2457a6","t":"#fff3d0","par":["QUEIJO","MINAS"],"ing":[["aleit",0,-0.055,0.92,0,0,1],["aleif",0,-0.055,0.92,0,1,1],["qmi1",-0.38,-0.31,0.2,-10,1],["qmi4",0.4,0.35,0.21,14,1],["qmi3",0.41,-0.34,0.13,20,0]]},
   {"linha":"Sabores Reais","n":"queijo","nome":"Queijo com goiabada","tipo":"Recheio de goiabada","c":"#f3c9a0","t":"#8c1420","par":["QUEIJO","GOIABADA"],"ing":[["gba4",-0.38,-0.22,0.21,-12,1],["qmi1",-0.36,0.08,0.23,8,1],["gba2",0.39,0.03,0.22,18,1],["qmi4",0.38,-0.26,0.18,-10,0],["gba1",0.38,0.33,0.18,-14,1]]},
-  {"linha":"Sabores Reais","n":"queijo","nome":"Queijo com doce de leite","tipo":"Recheio de doce de leite","c":"#5a2412","t":"#e9b06a","foto":"f12","par":["QUEIJO","DOCE DE LEITE"],"ing":[["aqdot",0,-0.04,0.92,0,0,1],["aqdof",0,-0.04,0.92,0,1,1],["qmi1",-0.38,-0.3,0.2,-10,1],["qmi4",0.41,-0.36,0.13,14,0],["qmi2",-0.36,0.16,0.17,20,1],["qmi4",0.4,0.37,0.18,14,1]]},
-  {"linha":"Sabores Reais","n":"moleque","nome":"Pé de moleque","tipo":"Doce mineiro no palito","c":"#0f6a70","t":"#ffc46b","foto":"f36","par":["PÉ DE","MOLEQUE"],"ing":[["pmq1",-0.4,0.02,0.36,-8,1],["ame2",0.42,-0.24,0.14,30,0],["ame3",0.43,0.26,0.15,-20,1]]},
+  {"linha":"Sabores Reais","n":"queijo","nome":"Queijo com doce de leite","tipo":"Recheio de doce de leite","c":"#5a2412","t":"#e9b06a","foto":"f12","par":["QUEIJO","DOCE DE LEITE"],"ing":[["aqdot",0,-0.04,0.92,0,0,1],["aqdof",0,-0.04,0.92,0,1,1],["qmi1",-0.38,-0.3,0.2,-10,1],["qmi4",0.41,-0.36,0.13,14,0],["qmi2",-0.36,0.16,0.17,20,1],["qmi4",0.4,0.37,0.18,14,1]],"veu":0.1},
+  {"linha":"Sabores Reais","n":"moleque","nome":"Pé de moleque","tipo":"Doce mineiro no palito","c":"#3b1a5e","t":"#ffc46b","foto":"f36","par":["PÉ DE","MOLEQUE"],"ing":[["pmq1",-0.4,0.02,0.36,-8,1],["ame2",0.42,-0.24,0.14,30,0],["ame3",0.43,0.26,0.15,-20,1]],"veu":0.15},
   {"linha":"Sabores Reais","n":"pacoca","nome":"Paçoquinha","tipo":"Doce mineiro no palito","c":"#a8281f","t":"#ffd9a0","par":["PAÇO","QUINHA"],"ing":[["pow2",0,0.08,1.02,6,0,1],["ame1",-0.38,0.04,0.3,-22,1],["ame2",0.39,-0.2,0.15,20,1],["ame3",0.4,0.12,0.17,60,1],["ame2",-0.36,-0.24,0.12,100,0],["ame1",0.36,0.34,0.22,30,1]]},
-  {"linha":"Sabores Reais","n":"mmaracuja","nome":"Mousse de maracujá","tipo":"Picolé cremoso","c":"#0f7f7a","t":"#ffdc5a","foto":"f32","par":["MOUSSE","MARACUJÁ"],"ing":[["mar1",0.43,0.22,0.3,12,1],["mar1",-0.43,-0.2,0.2,-130,0]]},
-  {"linha":"Sabores Reais","n":"mlimao","nome":"Mousse de limão","tipo":"Picolé cremoso","c":"#2036a0","t":"#dfec7a","foto":"f31","par":["MOUSSE","DE LIMÃO"],"ing":[["lin3",-0.43,0.02,0.24,-14,1],["lin2",0.43,-0.22,0.16,0,0],["lin2",0.42,0.28,0.19,70,1]]},
+  {"linha":"Sabores Reais","n":"mmaracuja","nome":"Mousse de maracujá","tipo":"Picolé cremoso","c":"#0c5a4a","t":"#ffdc5a","foto":"f32","par":["MOUSSE","MARACUJÁ"],"ing":[["mar1",0.43,0.22,0.3,12,1],["mar1",-0.43,-0.2,0.2,-130,0]],"veu":0.2},
+  {"linha":"Sabores Reais","n":"mlimao","nome":"Mousse de limão","tipo":"Picolé cremoso","c":"#2036a0","t":"#dfec7a","foto":"f31","par":["MOUSSE","DE LIMÃO"],"ing":[["lin3",-0.43,0.02,0.24,-14,1],["lin2",0.43,-0.22,0.16,0,0],["lin2",0.42,0.28,0.19,70,1]],"veu":0.2},
   {"linha":"Sabores Reais","n":"milho","nome":"Mingau de milho verde","tipo":"Picolé cremoso","c":"#1f49b6","t":"#ffd94a","foto":"f21","par":["MILHO","VERDE"],"ing":[["mil1",0.42,0.2,0.46,16,1],["mil1",-0.44,0.02,0.34,-72,0]]},
   {"linha":"Sabores Reais","n":"docleite","nome":"Doce de leite","tipo":"Doce mineiro no palito","c":"#4a1411","t":"#e3a45f","foto":"f12","par":["DOCE","DE LEITE"],"ing":[["cdoct",0,0.44,0.54,0,0,1],["cdocf",0,0.44,0.54,0,1,1],["dgo1",-0.38,-0.12,0.25,-14,1],["dgo1",0.39,-0.22,0.17,24,0],["dgo1",0.4,0.12,0.21,8,1]]},
-  {"linha":"Sabores Reais","n":"cocada","nome":"Cocada","tipo":"Doce mineiro no palito","c":"#c23a6b","t":"#ffffff","foto":"f14","ing":[["coc1",0.42,0.22,0.32,12,1],["coc1",-0.42,-0.22,0.22,190,0]]},
-  {"linha":"Especiarias","n":"chococo","nome":"Choco Coco","tipo":"Coco coberto com chocolate","c":"#8ec9ee","t":"#4a1c12","foto":"f29","par":["CHOCO","COCO"],"ing":[["coc1",-0.42,0.02,0.32,-14,1],["cho2",0.42,-0.24,0.18,30,0],["cho1",0.43,0.26,0.22,170,1]]},
+  {"linha":"Sabores Reais","n":"cocada","nome":"Cocada","tipo":"Doce mineiro no palito","c":"#2036a0","t":"#ffffff","foto":"f14","ing":[["coc1",0.42,0.22,0.32,12,1],["coc1",-0.42,-0.22,0.22,190,0]],"veu":0.25},
+  {"linha":"Especiarias","n":"chococo","nome":"Choco Coco","tipo":"Coco coberto com chocolate","c":"#8ec9ee","t":"#4a1c12","foto":"f29","par":["CHOCO","COCO"],"ing":[["coc1",-0.42,0.02,0.32,-14,1],["cho2",0.42,-0.24,0.18,30,0],["cho1",0.43,0.26,0.22,170,1]],"veu":0.3},
   {"linha":"Especiarias","n":"chocolate","nome":"Chocolate ao leite","tipo":"Picolé cremoso","c":"#8fd6c8","t":"#5a2412","foto":"f22","par":["CHOCO","LATE"],"ing":[["cho1",-0.43,-0.12,0.27,-10,1],["cho2",0.43,-0.24,0.2,30,0],["cho3",0.44,0.24,0.24,200,1]]},
   {"linha":"Especiarias","n":"cbranco","nome":"Chocolate branco","tipo":"Picolé cremoso","c":"#a3213f","t":"#fff0d8","par":["CHOCOLATE","BRANCO"],"ing":[["cbrct",0,0.44,0.47,0,0,1],["cbrcf",0,0.44,0.47,0,1,1],["rap2",-0.38,-0.1,0.26,-14,1],["rap2",0.4,-0.24,0.18,60,0],["chb1",0.38,0.06,0.26,-18,1],["chb1",-0.38,0.2,0.16,30,1]]},
   {"linha":"Especiarias","n":"flocos","nome":"Flocos","tipo":"Picolé cremoso","c":"#5b2a86","t":"#fff6e6","foto":"f23","ing":[["cho3",-0.42,0.22,0.19,20,1],["cho2",0.4,-0.24,0.12,-30,0],["cho1",0.42,0.26,0.17,160,1],["cho2",-0.4,-0.22,0.09,80,0]]},
   {"linha":"Especiarias","n":"condensado","nome":"Leite condensado","tipo":"Picolé cremoso","c":"#1f5fa8","t":"#ffeec2","par":["LEITE","CONDENSADO"],"ing":[["ccont",0,0.44,0.47,0,0,1],["cconf",0,0.44,0.47,0,1,1],["dgc1",-0.38,-0.14,0.23,-14,1],["dgc1",0.39,-0.24,0.16,20,0],["pow1",0,0.06,0.9,10,0,1],["dgc1",0.4,0.1,0.2,10,1]]},
-  {"linha":"Especiarias","n":"minisaia","nome":"Mini saia","tipo":"Chocolate preto e branco","c":"#ef8f3a","t":"#4a1c12","foto":"f29","par":["MINI","SAIA"],"ing":[["cchot",0,0.44,0.54,0,0,1],["cchof",0,0.44,0.54,0,1,1],["rap3",-0.38,-0.1,0.25,-16,1],["rap2",0.39,-0.2,0.25,30,0],["chb1",0.39,0.07,0.21,-24,1],["cho2",-0.36,-0.34,0.11,40,0],["rap2",-0.4,0.16,0.13,60,1]]},
+  {"linha":"Especiarias","n":"minisaia","nome":"Mini saia","tipo":"Chocolate preto e branco","c":"#c9ecd6","t":"#4a1c12","foto":"f29","par":["MINI","SAIA"],"ing":[["cchot",0,0.44,0.54,0,0,1],["cchof",0,0.44,0.54,0,1,1],["rap3",-0.38,-0.1,0.25,-16,1],["rap2",0.39,-0.2,0.25,30,0],["chb1",0.39,0.07,0.21,-24,1],["cho2",-0.36,-0.34,0.11,40,0],["rap2",-0.4,0.16,0.13,60,1]],"veu":0.1},
   {"linha":"Especiarias","n":"ninho","nome":"Ninho trufado","tipo":"Recheio de trufa","c":"#b0162a","t":"#fff1d6","par":["NINHO","TRUFADO"],"ing":[["pow1",0,-0.04,0.98,-8,0,1],["aleit",0,-0.055,0.92,0,0,1],["aleif",0,-0.055,0.92,0,1,1],["avc1",-0.37,-0.33,0.18,-10,1],["ave1",0.41,-0.33,0.115,20,1],["ave3",0.31,-0.42,0.08,-30,0],["rap3",0.4,0.3,0.2,24,1]]},
-  {"linha":"Especiarias","n":"morangoc","nome":"Morango com leite condensado","tipo":"Picolé cremoso","c":"#ffd9c2","t":"#c1122c","foto":"f20","curto":"MORANGO","ing":[["mor1",-0.44,-0.07,0.3,-12,1],["mor3",0.42,-0.24,0.17,20,0],["mor4",0.45,0.3,0.24,10,1]]},
+  {"linha":"Especiarias","n":"morangoc","nome":"Morango com leite condensado","tipo":"Picolé cremoso","c":"#ffd9c2","t":"#c1122c","foto":"f20","curto":"MORANGO","ing":[["mor1",-0.44,-0.07,0.3,-12,1],["mor3",0.42,-0.24,0.17,20,0],["mor4",0.45,0.3,0.24,10,1]],"veu":0.2},
   {"linha":"Premium","n":"chocotella","nome":"Banana com Chocotella","tipo":"Recheio de Chocotella","c":"#64270f","t":"#ffd94a","foto":"f28","par":["BANANA","CHOCOTELLA"],"ing":[["ban1",-0.42,-0.07,0.36,-12,1],["cho2",0.42,-0.24,0.16,30,0],["ban2",0.43,0.26,0.2,20,1]]},
-  {"linha":"Premium","n":"black","nome":"Ninho Black","tipo":"Chocolate com recheio de Ninho","c":"#f3d9a4","t":"#3a1610","foto":"f29","par":["NINHO","BLACK"],"ing":[["cho3",-0.42,0.02,0.24,14,1],["cho1",0.42,-0.24,0.2,150,0]]},
-  {"linha":"Premium","n":"torta","nome":"Torta de limão","tipo":"Picolé cremoso","c":"#12694a","t":"#e6f0a0","foto":"f31","par":["TORTA","DE LIMÃO"],"ing":[["lin2",-0.43,0.02,0.24,0,1],["lin3",0.43,-0.23,0.2,20,0]]},
-  {"linha":"Prime","n":"brigleite","nome":"Brigadeiro ao leite","tipo":"Com granulado de chocolate","c":"#f4a7b9","t":"#4a1c12","foto":"f22","par":["BRIGA","DEIRO"],"ing":[["bri1",-0.42,-0.07,0.22,-8,1],["bri1",0.42,-0.22,0.16,20,0],["bri1",0.43,0.27,0.18,8,1]]},
+  {"linha":"Premium","n":"black","nome":"Ninho Black","tipo":"Chocolate com recheio de Ninho","c":"#f3d9a4","t":"#3a1610","foto":"f29","par":["NINHO","BLACK"],"ing":[["cho3",-0.42,0.02,0.24,14,1],["cho1",0.42,-0.24,0.2,150,0]],"veu":0.1},
+  {"linha":"Premium","n":"torta","nome":"Torta de limão","tipo":"Picolé cremoso","c":"#6b1430","t":"#e6f0a0","foto":"f31","par":["TORTA","DE LIMÃO"],"ing":[["lin2",-0.43,0.02,0.24,0,1],["lin3",0.43,-0.23,0.2,20,0]],"veu":0.1},
+  {"linha":"Prime","n":"brigleite","nome":"Brigadeiro ao leite","tipo":"Com granulado de chocolate","c":"#f4a7b9","t":"#4a1c12","foto":"f22","par":["BRIGA","DEIRO"],"ing":[["bri1",-0.42,-0.07,0.22,-8,1],["bri1",0.42,-0.22,0.16,20,0],["bri1",0.43,0.27,0.18,8,1]],"veu":0.05},
   {"linha":"Prime","n":"brigbranco","nome":"Brigadeiro branco","tipo":"Com pedaços crocantes","c":"#3b1a5e","t":"#fff1d6","foto":"f19","par":["BRIGADEIRO","BRANCO"]},
   {"linha":"Prime","n":"chocoblito","nome":"Chocoblito","tipo":"Com pedaços crocantes","c":"#0f6a70","t":"#fff1d6","foto":"f19","par":["CHOCO","BLITO"]},
-  {"linha":"Fit, zero açúcar","n":"chocz","nome":"Chocolate","tipo":"Zero adição de açúcares","c":"#d9c3ec","t":"#4a1c12","foto":"f29","par":["CHOCO","LATE"],"ing":[["cho3",-0.43,0.02,0.24,-10,1],["cho2",0.43,-0.24,0.18,30,0]]},
-  {"linha":"Fit, zero açúcar","n":"coco","nome":"Coco","tipo":"Zero adição de açúcares","c":"#17456e","t":"#ffffff","foto":"f14","ing":[["coc1",0.42,0.2,0.32,12,1],["coc1",-0.42,-0.24,0.22,190,0]]},
-  {"linha":"Fit, zero açúcar","n":"morango","nome":"Morango","tipo":"Zero adição de açúcares e zero lactose","c":"#ffb9c6","t":"#c1122c","foto":"f20","ing":[["mor1",-0.44,0.02,0.3,-12,1],["mor3",0.42,-0.24,0.17,20,0],["mor4",0.45,0.3,0.24,10,1],["mor2",-0.4,-0.26,0.2,-30,0]]},
-  {"linha":"Fit, zero açúcar","n":"maraz","nome":"Maracujá","tipo":"Zero adição de açúcares, gorduras e leite","c":"#7a1f3d","t":"#ffd23c","foto":"f32","par":["MARA","CUJÁ"],"ing":[["mar1",0.43,0.22,0.3,12,1],["mar1",-0.43,-0.2,0.2,-130,0]]},
+  {"linha":"Fit, zero açúcar","n":"chocz","nome":"Chocolate","tipo":"Zero adição de açúcares","c":"#d9c3ec","t":"#4a1c12","foto":"f29","par":["CHOCO","LATE"],"ing":[["cho3",-0.43,0.02,0.24,-10,1],["cho2",0.43,-0.24,0.18,30,0]],"veu":0.25},
+  {"linha":"Fit, zero açúcar","n":"coco","nome":"Coco","tipo":"Zero adição de açúcares","c":"#17456e","t":"#ffffff","foto":"f14","ing":[["coc1",0.42,0.2,0.32,12,1],["coc1",-0.42,-0.24,0.22,190,0]],"veu":0.25},
+  {"linha":"Fit, zero açúcar","n":"morango","nome":"Morango","tipo":"Zero adição de açúcares e zero lactose","c":"#ffb9c6","t":"#c1122c","foto":"f20","ing":[["mor1",-0.44,0.02,0.3,-12,1],["mor3",0.42,-0.24,0.17,20,0],["mor4",0.45,0.3,0.24,10,1],["mor2",-0.4,-0.26,0.2,-30,0]],"veu":0.35},
+  {"linha":"Fit, zero açúcar","n":"maraz","nome":"Maracujá","tipo":"Zero adição de açúcares, gorduras e leite","c":"#7a1f3d","t":"#ffd23c","foto":"f32","par":["MARA","CUJÁ"],"ing":[["mar1",0.43,0.22,0.3,12,1],["mar1",-0.43,-0.2,0.2,-130,0]],"veu":0.1},
   {"linha":"Fit, zero açúcar","n":"acai","nome":"Açaí","tipo":"Zero adição de açúcares e zero lactose","c":"#e8a7c4","t":"#3b1030","foto":"f24","ing":[["aco2",-0.42,0.02,0.17,0,1],["aco1",0.4,-0.26,0.11,60,0],["aco3",0.43,0.26,0.15,-40,1]]},
-  {"linha":"Mini paletas","n":"pmorango","nome":"Morango com creme de avelã","tipo":"Mini paleta mexicana","c":"#12a09b","t":"#fff4e2","foto":"f9","par":["MORANGO","AVELÃ"],"ing":[["mor1",-0.45,-0.07,0.3,-12,1],["mor3",0.45,-0.24,0.17,20,0]]},
-  {"linha":"Mini paletas","n":"pmaracuja","nome":"Maracujá com leite condensado","tipo":"Mini paleta mexicana","c":"#5b2a86","t":"#ffd23c","foto":"f32","par":["MARA","CUJÁ"],"ing":[["mar1",0.45,0.22,0.3,12,1],["mar1",-0.45,-0.2,0.2,-130,0]]},
+  {"linha":"Mini paletas","n":"pmorango","nome":"Morango com creme de avelã","tipo":"Mini paleta mexicana","c":"#7d0c14","t":"#fff4e2","foto":"f9","par":["MORANGO","AVELÃ"],"ing":[["mor1",-0.45,-0.07,0.3,-12,1],["mor3",0.45,-0.24,0.17,20,0]],"veu":0.3},
+  {"linha":"Mini paletas","n":"pmaracuja","nome":"Maracujá com leite condensado","tipo":"Mini paleta mexicana","c":"#5b2a86","t":"#ffd23c","foto":"f32","par":["MARA","CUJÁ"],"ing":[["mar1",0.45,0.22,0.3,12,1],["mar1",-0.45,-0.2,0.2,-130,0]],"veu":0.1},
   {"linha":"Mini paletas","n":"pninho","nome":"Ninho trufado","tipo":"Mini paleta mexicana","c":"#7d0c14","t":"#fff1d6","par":["NINHO","TRUFADO"],"ing":[["cho2",-0.45,0.02,0.18,20,1],["cho1",0.45,-0.24,0.2,150,0]]},
   {"linha":"Mini paletas","n":"pninho","nome":"Ninho com creme de avelã","tipo":"Mini paleta mexicana","c":"#8a4a1f","t":"#fff4d8","par":["NINHO","AVELÃ"]},
-  {"linha":"Mini paletas","n":"pkicoco","nome":"Kicoco","tipo":"Mini paleta de chocolate com coco","c":"#2f9ad6","t":"#ffffff","foto":"f14","ing":[["coc1",-0.45,0.02,0.32,-14,1],["cho2",0.45,-0.24,0.18,30,0]]},
+  {"linha":"Mini paletas","n":"pkicoco","nome":"Kicoco","tipo":"Mini paleta de chocolate com coco","c":"#17456e","t":"#ffffff","foto":"f14","ing":[["coc1",-0.45,0.02,0.32,-14,1],["cho2",0.45,-0.24,0.18,30,0]],"veu":0.25},
 ];
 const SORVETES = [
-  {"linha":"2 litros","nome":"Mega trufa","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#f2b632","t":"#5a2412","pic":"b-ge2mega","asp":1.1966,"w":0.96,"foto":"f25","par":["MEGA","TRUFA"]},
-  {"linha":"2 litros","nome":"Açaí com banana","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#cfe04a","t":"#3b1030","pic":"b-ge2acaib","asp":1.1686,"w":0.96,"foto":"f24","par":["AÇAÍ","BANANA"]},
-  {"linha":"2 litros","nome":"Amendoim","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#0f7f7a","t":"#ffd9a0","pic":"b-ge2amen","asp":1.1657,"w":0.96},
-  {"linha":"2 litros","nome":"Chocolate ao leite","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#8fd6c8","t":"#5a2412","pic":"b-ge2choc","asp":1.1657,"w":0.96,"foto":"f22","par":["CHOCO","LATE"],"um":true},
-  {"linha":"2 litros","nome":"Chocolate branco","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#a3213f","t":"#fff0d8","pic":"b-ge2cbra","asp":1.1686,"w":0.96,"par":["CHOCOLATE","BRANCO"]},
-  {"linha":"2 litros","nome":"Choco Coco","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#f0a53a","t":"#4a1c12","pic":"b-ge27cc","asp":1.1864,"w":0.96,"foto":"f29","par":["CHOCO","COCO"]},
-  {"linha":"2 litros","nome":"Coco","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#2f9ad6","t":"#ffffff","pic":"b-ge2coco","asp":1.1657,"w":0.96,"foto":"f14"},
-  {"linha":"2 litros","nome":"Creme","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#c23a6b","t":"#fff0b8","pic":"b-ge2creme","asp":1.1686,"w":0.96},
-  {"linha":"2 litros","nome":"Flocos","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#5b2a86","t":"#fff6e6","pic":"b-ge2floc","asp":1.1657,"w":0.96,"foto":"f23"},
-  {"linha":"2 litros","nome":"Leite condensado","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#1f5fa8","t":"#ffeec2","pic":"b-ge2cond","asp":1.1657,"w":0.96,"par":["LEITE","CONDENSADO"]},
-  {"linha":"2 litros","nome":"Morango","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#ffd9c2","t":"#c1122c","pic":"b-ge2mora","asp":1.1657,"w":0.96,"foto":"f20"},
-  {"linha":"2 litros","nome":"Mousse de limão","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS, MOUSSE DE","c":"#2036a0","t":"#c9dc4b","pic":"b-ge2mlim","asp":1.1657,"w":0.96,"foto":"f11w","par":["LI","MÃO"],"um":true},
-  {"linha":"2 litros","nome":"Napolitano","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#12a09b","t":"#fff1d6","pic":"b-ge28np","asp":1.1382,"w":0.96,"par":["NAPO","LITANO"],"um":true},
-  {"linha":"2 litros","nome":"Queijo com doce de leite","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#12694a","t":"#f0c48a","pic":"b-ge2qdoce","asp":1.1686,"w":0.96,"foto":"f12","par":["QUEIJO","DOCE DE LEITE"]},
-  {"linha":"2 litros","nome":"Queijo com goiabada","tipo":"Sorvete, pote de 2 litros","antes":"2 LITROS","c":"#ffcf6b","t":"#a3142a","pic":"b-ge2qgoi","asp":1.1686,"w":0.96,"foto":"f17","par":["QUEIJO","GOIABADA"]},
-  {"linha":"1,7 litro","nome":"Iogurte grego com morango","tipo":"Sorvete, pote de 1,7 litro","antes":"1,7 LITRO","c":"#0f7f7a","t":"#ffe3e2","pic":"b-h17gre","asp":1.6447,"w":1.0,"foto":"f26","par":["IOGURTE","GREGO"]},
-  {"linha":"1,7 litro","nome":"Doce de leite","tipo":"Sorvete, pote de 1,7 litro","antes":"1,7 LITRO","c":"#ffe08a","t":"#8a3a12","pic":"b-h17doce","asp":1.1637,"w":0.94,"foto":"f12","par":["DOCE","DE LEITE"]},
-  {"linha":"1,7 litro","nome":"Mousse de maracujá","tipo":"Sorvete, pote de 1,7 litro","antes":"1,7 LITRO, MOUSSE DE","c":"#5b2a86","t":"#ffd23c","pic":"b-gemm26","asp":1.3345,"w":0.98,"foto":"f8w","par":["MARA","CUJÁ"],"um":true},
+  {"nome":"Mega trufa","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#3b1a5e","t":"#fff1d6","pic":"b-gdmega","asp":1.2195,"w":0.94,"foto":"f25","par":["MEGA","TRUFA"],"linha":"200 ml","veu":0.2},
+  {"nome":"Morango","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#ffd94a","t":"#c1122c","pic":"b-gdmora","asp":1.1709,"w":0.94,"foto":"f20","linha":"200 ml","veu":0.25},
+  {"nome":"Flocos","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#a3213f","t":"#fff6e6","pic":"b-gdfloc","asp":1.1709,"w":0.94,"foto":"f23","linha":"200 ml","veu":0.15},
+  {"nome":"Napolitano","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#8fd6c8","t":"#7a1f2b","pic":"b-gd28np","asp":1.1288,"w":0.94,"par":["NAPO","LITANO"],"um":true,"linha":"200 ml"},
+  {"nome":"Chocolate ao leite","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#f0a53a","t":"#4a1c12","pic":"b-gdchoc","asp":1.1709,"w":0.94,"foto":"f22","par":["CHOCO","LATE"],"um":true,"linha":"200 ml","veu":0.1},
+  {"nome":"Coco","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#6b1430","t":"#ffffff","pic":"b-gdcoco","asp":1.1709,"w":0.94,"foto":"f14","linha":"200 ml","veu":0.15},
+  {"nome":"Açaí com banana","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#cfe04a","t":"#3b1030","pic":"b-gdacaib","asp":1.1709,"w":0.94,"foto":"f24","par":["AÇAÍ","BANANA"],"linha":"200 ml"},
+  {"nome":"Creme","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#d5382c","t":"#fff0b8","pic":"b-gdcreme","asp":1.1709,"w":0.94,"linha":"200 ml"},
+  {"nome":"Doce de leite","tipo":"Também em 1,7 litro e 10 litros","antes":"200 ML","c":"#3b1a5e","t":"#f0c48a","pic":"b-gddoce","asp":1.5101,"w":0.94,"foto":"f12","par":["DOCE","DE LEITE"],"linha":"200 ml","veu":0.05},
+  {"nome":"Mousse de limão","tipo":"Também em 2 e 10 litros","antes":"200 ML, MOUSSE DE","c":"#ffe08a","t":"#1f6b1c","pic":"b-gdmlim","asp":1.1709,"w":0.94,"foto":"f11w","par":["LI","MÃO"],"um":true,"linha":"200 ml","veu":0.4},
+  {"nome":"Mousse de maracujá","tipo":"Também em 1,7 litro","antes":"200 ML, MOUSSE DE","c":"#5b2a86","t":"#ffd23c","pic":"b-gdmmara","asp":1.1709,"w":0.94,"foto":"f8w","par":["MARA","CUJÁ"],"um":true,"linha":"200 ml"},
+  {"nome":"Amendoim","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#ffcf6b","t":"#8a2415","pic":"b-gdamen","asp":1.1709,"w":0.94,"linha":"200 ml"},
+  {"nome":"Choco Coco","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#0f7f7a","t":"#ffe9c9","pic":"b-gd27cc","asp":1.1811,"w":0.94,"par":["CHOCO","COCO"],"linha":"200 ml"},
+  {"nome":"Leite condensado","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#c23a6b","t":"#ffeec2","pic":"b-gdcond","asp":1.1709,"w":0.94,"par":["LEITE","CONDENSADO"],"linha":"200 ml"},
+  {"nome":"Chocolate branco","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#2036a0","t":"#fff0d8","pic":"b-gdcbra","asp":1.1709,"w":0.94,"par":["CHOCOLATE","BRANCO"],"linha":"200 ml"},
+  {"nome":"Queijo com doce de leite","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#6b1430","t":"#f0c48a","pic":"b-gdqdoce","asp":1.5101,"w":0.94,"foto":"f12","par":["QUEIJO","DOCE DE LEITE"],"linha":"200 ml","veu":0.15},
+  {"nome":"Queijo com goiabada","tipo":"Também em 2 e 10 litros","antes":"200 ML","c":"#14613a","t":"#ffb3ae","pic":"b-gdqgoi","asp":1.5101,"w":0.94,"foto":"f17","par":["QUEIJO","GOIABADA"],"linha":"200 ml"},
+  {"linha":"1 litro","nome":"Pistache","tipo":"Sorvete, pote de 1 litro","antes":"1 LITRO","c":"#8e1450","t":"#cdd18f","pic":"b-ge1pist","asp":1.4675,"w":1.0,"foto":"f5","par":["PIS","TACHE"],"um":true,"veu":0.15},
+  {"linha":"1,7 litro","nome":"Iogurte grego com morango","tipo":"Sorvete, pote de 1,7 litro","antes":"1,7 LITRO","c":"#2036a0","t":"#ffe3e2","pic":"b-h17gre","asp":1.6447,"w":1.0,"foto":"f26","par":["IOGURTE","GREGO"],"veu":0.2},
+  {"linha":"1,7 litro","nome":"Doce de leite","tipo":"Também em 200 ml e 10 litros","antes":"1,7 LITRO","c":"#c9ecd6","t":"#8a3a12","pic":"b-h17doce","asp":1.1637,"w":0.94,"foto":"f12","par":["DOCE","DE LEITE"],"veu":0.4},
+  {"linha":"1,7 litro","nome":"Mousse de maracujá","tipo":"Também em 200 ml","antes":"1,7 LITRO, MOUSSE DE","c":"#5b2a86","t":"#ffd23c","pic":"b-gemm26","asp":1.3345,"w":0.98,"foto":"f8w","par":["MARA","CUJÁ"],"um":true},
   {"linha":"1,7 litro","nome":"Ninho trufado","tipo":"Sorvete, pote de 1,7 litro","antes":"1,7 LITRO","c":"#b0162a","t":"#fff1d6","pic":"b-h17nin","asp":1.5576,"w":1.0,"par":["NINHO","TRUFADO"]},
-  {"linha":"1,7 litro","nome":"Caramelo crocante","tipo":"Sorvete, pote de 1,7 litro","antes":"1,7 LITRO","c":"#8fd6c8","t":"#3a1610","pic":"b-h17cara","asp":1.1253,"w":0.94,"foto":"f29","par":["CARAMELO","CROCANTE"]},
-  {"linha":"1 litro","nome":"Pistache","tipo":"Sorvete, pote de 1 litro","antes":"1 LITRO","c":"#8e1450","t":"#cdd18f","pic":"b-ge1pist","asp":1.4675,"w":1.0,"foto":"f5","par":["PIS","TACHE"],"um":true},
-];
-const DEZ = [
-  {"linha":"Tradicionais","nome":"Mega trufa","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#ffcf3d","t":"#5a2412","pic":"b-gkmega","asp":0.9315,"w":0.8,"foto":"f25","par":["MEGA","TRUFA"]},
-  {"linha":"Tradicionais","nome":"Morango","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#12a09b","t":"#fff0f2","pic":"b-gkmora","asp":0.9315,"w":0.8,"foto":"f20"},
-  {"linha":"Tradicionais","nome":"Flocos","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#5b2a86","t":"#fff6e6","pic":"b-gkfloc","asp":0.9315,"w":0.8,"foto":"f23"},
-  {"linha":"Tradicionais","nome":"Napolitano","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#cfe04a","t":"#7a1f2b","pic":"b-gk28np","asp":0.8915,"w":0.8,"par":["NAPO","LITANO"],"um":true},
-  {"linha":"Tradicionais","nome":"Chocolate ao leite","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#8fd6c8","t":"#4a1c12","pic":"b-gkchoc","asp":0.9315,"w":0.8,"foto":"f22","par":["CHOCO","LATE"],"um":true},
-  {"linha":"Tradicionais","nome":"Coco","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#1f5fa8","t":"#ffffff","pic":"b-gkcoco","asp":0.9315,"w":0.8,"foto":"f14"},
-  {"linha":"Tradicionais","nome":"Açaí com banana","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#ff9ab0","t":"#3b1030","pic":"b-gkacaib","asp":0.9315,"w":0.8,"foto":"f24","par":["AÇAÍ","BANANA"]},
-  {"linha":"Tradicionais","nome":"Creme","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#c23a6b","t":"#fff0b8","pic":"b-gkcreme","asp":0.9315,"w":0.8},
-  {"linha":"Tradicionais","nome":"Doce de leite","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#12694a","t":"#f0c48a","pic":"b-gkdoce","asp":0.9315,"w":0.8,"foto":"f12","par":["DOCE","DE LEITE"]},
-  {"linha":"Tradicionais","nome":"Mousse de limão","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS, MOUSSE DE","c":"#2036a0","t":"#c9dc4b","pic":"b-gkmlim","asp":0.9315,"w":0.8,"foto":"f11w","par":["LI","MÃO"],"um":true},
-  {"linha":"Tradicionais","nome":"Amendoim","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#ffd9c2","t":"#8a2415","pic":"b-gkamen","asp":0.9315,"w":0.8},
-  {"linha":"Tradicionais","nome":"Choco Coco","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#0f7f7a","t":"#ffe9c9","pic":"b-gk27cc","asp":0.9315,"w":0.8,"foto":"f29","par":["CHOCO","COCO"]},
-  {"linha":"Tradicionais","nome":"Leite condensado","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#a3213f","t":"#ffeec2","pic":"b-gkcond","asp":0.9315,"w":0.8,"par":["LEITE","CONDENSADO"]},
-  {"linha":"Tradicionais","nome":"Chocolate branco","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#2f9ad6","t":"#fff6e2","pic":"b-gkcbra","asp":0.9315,"w":0.8,"par":["CHOCOLATE","BRANCO"]},
-  {"linha":"Tradicionais","nome":"Queijo com doce de leite","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#6b1430","t":"#f0c48a","pic":"b-gkqdoce","asp":0.9315,"w":0.8,"foto":"f12","par":["QUEIJO","DOCE DE LEITE"]},
-  {"linha":"Tradicionais","nome":"Queijo com goiabada","tipo":"Sorvete, caixa de 10 litros","antes":"10 LITROS","c":"#ffe08a","t":"#a3142a","pic":"b-gkqgoi","asp":0.9315,"w":0.8,"foto":"f17","par":["QUEIJO","GOIABADA"]},
-  {"linha":"Zero lactose","nome":"Uva","tipo":"Zero lactose, 10 litros","antes":"10 LITROS","c":"#cfe08a","t":"#3a1a5e","pic":"b-gkzuva","asp":0.9315,"w":0.8,"foto":"f43"},
-  {"linha":"Zero lactose","nome":"Limão","tipo":"Zero lactose, 10 litros","antes":"10 LITROS","c":"#ffcf3d","t":"#2c7a1f","pic":"b-gkzlim","asp":0.9315,"w":0.8,"foto":"f31"},
-  {"linha":"Zero lactose","nome":"Abacaxi","tipo":"Zero lactose, 10 litros","antes":"10 LITROS","c":"#1f49b6","t":"#ffd94a","pic":"b-gkzabac","asp":0.9315,"w":0.8,"foto":"f27"},
-  {"linha":"Zero lactose","nome":"Chocolate com morango","tipo":"Zero lactose, 10 litros","antes":"10 LITROS","c":"#ffb9c8","t":"#7a1420","pic":"b-gkzcmor","asp":0.9315,"w":0.8,"foto":"f22","par":["CHOCOLATE","MORANGO"]},
-  {"linha":"Zero açúcar","nome":"Chocolate","tipo":"Zero açúcar, 10 litros","antes":"10 LITROS","c":"#8fd6c8","t":"#4a1c12","pic":"b-gkzchoc","asp":0.9315,"w":0.8,"foto":"f22","par":["CHOCO","LATE"],"um":true},
-  {"linha":"Zero açúcar","nome":"Maracujá","tipo":"Zero açúcar, 10 litros","antes":"10 LITROS","c":"#5b2a86","t":"#ffd23c","pic":"b-gkzmara","asp":0.9315,"w":0.8,"foto":"f32","par":["MARA","CUJÁ"],"um":true},
-  {"linha":"Zero açúcar","nome":"Morango","tipo":"Zero açúcar, 10 litros","antes":"10 LITROS","c":"#ffe08a","t":"#c1122c","pic":"b-gkzmora","asp":0.9315,"w":0.8,"foto":"f20"},
+  {"linha":"1,7 litro","nome":"Caramelo crocante","tipo":"Sorvete, pote de 1,7 litro","antes":"1,7 LITRO","c":"#8fd6c8","t":"#3a1610","pic":"b-h17cara","asp":1.1253,"w":0.94,"foto":"f29","par":["CARAMELO","CROCANTE"],"veu":0.25},
+  {"linha":"2 litros","nome":"Mega trufa","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#f2b632","t":"#5a2412","pic":"b-ge2mega","asp":1.1966,"w":0.96,"foto":"f25","par":["MEGA","TRUFA"],"veu":0.15},
+  {"linha":"2 litros","nome":"Açaí com banana","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#cfe04a","t":"#3b1030","pic":"b-ge2acaib","asp":1.1686,"w":0.96,"foto":"f24","par":["AÇAÍ","BANANA"]},
+  {"linha":"2 litros","nome":"Amendoim","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#0f7f7a","t":"#ffd9a0","pic":"b-ge2amen","asp":1.1657,"w":0.96},
+  {"linha":"2 litros","nome":"Chocolate ao leite","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#8fd6c8","t":"#5a2412","pic":"b-ge2choc","asp":1.1657,"w":0.96,"foto":"f22","par":["CHOCO","LATE"],"um":true},
+  {"linha":"2 litros","nome":"Chocolate branco","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#a3213f","t":"#fff0d8","pic":"b-ge2cbra","asp":1.1686,"w":0.96,"par":["CHOCOLATE","BRANCO"]},
+  {"linha":"2 litros","nome":"Choco Coco","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#f0a53a","t":"#4a1c12","pic":"b-ge27cc","asp":1.1864,"w":0.96,"foto":"f29","par":["CHOCO","COCO"],"veu":0.35},
+  {"linha":"2 litros","nome":"Coco","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#7d0c14","t":"#ffffff","pic":"b-ge2coco","asp":1.1657,"w":0.96,"foto":"f14","veu":0.2},
+  {"linha":"2 litros","nome":"Creme","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#c23a6b","t":"#fff0b8","pic":"b-ge2creme","asp":1.1686,"w":0.96},
+  {"linha":"2 litros","nome":"Flocos","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#5b2a86","t":"#fff6e6","pic":"b-ge2floc","asp":1.1657,"w":0.96,"foto":"f23"},
+  {"linha":"2 litros","nome":"Leite condensado","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#1f5fa8","t":"#ffeec2","pic":"b-ge2cond","asp":1.1657,"w":0.96,"par":["LEITE","CONDENSADO"]},
+  {"linha":"2 litros","nome":"Morango","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#ffd9c2","t":"#c1122c","pic":"b-ge2mora","asp":1.1657,"w":0.96,"foto":"f20","veu":0.2},
+  {"linha":"2 litros","nome":"Mousse de limão","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS, MOUSSE DE","c":"#2036a0","t":"#c9dc4b","pic":"b-ge2mlim","asp":1.1657,"w":0.96,"foto":"f11w","par":["LI","MÃO"],"um":true},
+  {"linha":"2 litros","nome":"Napolitano","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#12a09b","t":"#fff1d6","pic":"b-ge28np","asp":1.1382,"w":0.96,"par":["NAPO","LITANO"],"um":true},
+  {"linha":"2 litros","nome":"Queijo com doce de leite","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#7a1f3d","t":"#f0c48a","pic":"b-ge2qdoce","asp":1.1686,"w":0.96,"foto":"f12","par":["QUEIJO","DOCE DE LEITE"],"veu":0.25},
+  {"linha":"2 litros","nome":"Queijo com goiabada","tipo":"Também em 200 ml e 10 litros","antes":"2 LITROS","c":"#ffcf6b","t":"#a3142a","pic":"b-ge2qgoi","asp":1.1686,"w":0.96,"foto":"f17","par":["QUEIJO","GOIABADA"],"veu":0.1},
+  {"linha":"10 litros","nome":"Mega trufa","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#ffcf3d","t":"#5a2412","pic":"b-gkmega","asp":0.9315,"w":0.8,"foto":"f25","par":["MEGA","TRUFA"]},
+  {"linha":"10 litros","nome":"Morango","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#7a3b1d","t":"#fff0f2","pic":"b-gkmora","asp":0.9315,"w":0.8,"foto":"f20","veu":0.4},
+  {"linha":"10 litros","nome":"Flocos","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#5b2a86","t":"#fff6e6","pic":"b-gkfloc","asp":0.9315,"w":0.8,"foto":"f23"},
+  {"linha":"10 litros","nome":"Napolitano","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#cfe04a","t":"#7a1f2b","pic":"b-gk28np","asp":0.8915,"w":0.8,"par":["NAPO","LITANO"],"um":true},
+  {"linha":"10 litros","nome":"Chocolate ao leite","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#8fd6c8","t":"#4a1c12","pic":"b-gkchoc","asp":0.9315,"w":0.8,"foto":"f22","par":["CHOCO","LATE"],"um":true},
+  {"linha":"10 litros","nome":"Coco","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#17456e","t":"#ffffff","pic":"b-gkcoco","asp":0.9315,"w":0.8,"foto":"f14","veu":0.25},
+  {"linha":"10 litros","nome":"Açaí com banana","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#ff9ab0","t":"#3b1030","pic":"b-gkacaib","asp":0.9315,"w":0.8,"foto":"f24","par":["AÇAÍ","BANANA"]},
+  {"linha":"10 litros","nome":"Creme","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#c23a6b","t":"#fff0b8","pic":"b-gkcreme","asp":0.9315,"w":0.8},
+  {"linha":"10 litros","nome":"Doce de leite","tipo":"Também em 200 ml e 1,7 litro","antes":"10 LITROS","c":"#6b1430","t":"#f0c48a","pic":"b-gkdoce","asp":0.9315,"w":0.8,"foto":"f12","par":["DOCE","DE LEITE"],"veu":0.15},
+  {"linha":"10 litros","nome":"Mousse de limão","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS, MOUSSE DE","c":"#2036a0","t":"#c9dc4b","pic":"b-gkmlim","asp":0.9315,"w":0.8,"foto":"f11w","par":["LI","MÃO"],"um":true},
+  {"linha":"10 litros","nome":"Amendoim","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#ffd9c2","t":"#8a2415","pic":"b-gkamen","asp":0.9315,"w":0.8},
+  {"linha":"10 litros","nome":"Choco Coco","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#5b2a86","t":"#ffe9c9","pic":"b-gk27cc","asp":0.9315,"w":0.8,"foto":"f29","par":["CHOCO","COCO"],"veu":0.3},
+  {"linha":"10 litros","nome":"Leite condensado","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#a3213f","t":"#ffeec2","pic":"b-gkcond","asp":0.9315,"w":0.8,"par":["LEITE","CONDENSADO"]},
+  {"linha":"10 litros","nome":"Chocolate branco","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#2f9ad6","t":"#fff6e2","pic":"b-gkcbra","asp":0.9315,"w":0.8,"par":["CHOCOLATE","BRANCO"]},
+  {"linha":"10 litros","nome":"Queijo com doce de leite","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#6b1430","t":"#f0c48a","pic":"b-gkqdoce","asp":0.9315,"w":0.8,"foto":"f12","par":["QUEIJO","DOCE DE LEITE"],"veu":0.15},
+  {"linha":"10 litros","nome":"Queijo com goiabada","tipo":"Também em 200 ml e 2 litros","antes":"10 LITROS","c":"#ffe08a","t":"#a3142a","pic":"b-gkqgoi","asp":0.9315,"w":0.8,"foto":"f17","par":["QUEIJO","GOIABADA"]},
 ];
 const CREMES = [
   {"linha":"Açaí","nome":"Creme de açaí","tipo":"2 e 10 litros","c":"#cfe04a","t":"#3b1030","pic":"b-gcac2","asp":1.2048,"w":0.88,"par":["AÇ","AÍ"],"foto":"f24","um":true,"antes":"CREME DE","ing":[["aco2",-0.44,-0.36,0.13,0,1],["aco3",0.46,0.3,0.12,40,1]]},
   {"linha":"Açaí","nome":"Açaí zero açúcar","tipo":"1 e 10 litros","c":"#f4a6c0","t":"#3b1030","pic":"b-gcazero","asp":1.5366,"w":1.0,"par":["AÇAÍ","ZERO"],"foto":"f24","ing":[["aco2",-0.42,-0.36,0.12,0,1],["aco1",0.44,-0.38,0.1,60,1]]},
   {"linha":"Açaí","nome":"Açaí com Ninho","tipo":"1 e 10 litros","c":"#12a09b","t":"#fff1d6","pic":"b-gcninho","asp":1.5366,"w":1.0,"par":["AÇAÍ","NINHO"],"ing":[["aco2",0.44,-0.38,0.11,40,1]]},
-  {"linha":"Açaí","nome":"Caixas de 10 litros","tipo":"Tradicional, zero ou Ninho","c":"#ff9a3d","t":"#3b1030","pic":"b-gcx3c","asp":1.0359,"w":0.98,"foto":"f24","par":["AÇAÍ","10 LITROS"]},
+  {"linha":"Açaí","nome":"Caixas de 10 litros","tipo":"Tradicional, zero ou Ninho","c":"#ff9a3d","t":"#3b1030","pic":"b-gcx3c","asp":1.0359,"w":0.98,"foto":"f24","par":["AÇAÍ","10 LITROS"],"veu":0.05},
   {"linha":"Cremes de fruta","nome":"Creme de cupuaçu","tipo":"Pote de 1 litro","c":"#7a3b1d","t":"#fff0b8","pic":"b-gccupu","asp":1.5366,"w":0.93,"par":["CUPU","AÇU"],"um":true,"antes":"CREME DE"},
-  {"linha":"Cremes de fruta","nome":"Creme de graviola","tipo":"Pote de 1 litro","c":"#5b2a86","t":"#d7f08a","pic":"b-gcgrav","asp":1.5366,"w":0.93,"par":["GRAVI","OLA"],"foto":"f38","um":true,"antes":"CREME DE","ing":[["gra1",-0.42,-0.4,0.2,-12,1]]},
-  {"linha":"Cremes de fruta","nome":"Creme de manga","tipo":"Pote de 1 litro","c":"#1f5fa8","t":"#ffb81e","pic":"b-gcmanga","asp":1.5366,"w":0.93,"par":["MAN","GA"],"foto":"f1","um":true,"antes":"CREME DE","ing":[["man1",0.42,-0.4,0.2,14,1]]},
+  {"linha":"Cremes de fruta","nome":"Creme de graviola","tipo":"Pote de 1 litro","c":"#5b2a86","t":"#d7f08a","pic":"b-gcgrav","asp":1.5366,"w":0.93,"par":["GRAVI","OLA"],"foto":"f38","um":true,"antes":"CREME DE","ing":[["gra1",-0.42,-0.4,0.2,-12,1]],"veu":0.1},
+  {"linha":"Cremes de fruta","nome":"Creme de manga","tipo":"Pote de 1 litro","c":"#1f5fa8","t":"#ffb81e","pic":"b-gcmanga","asp":1.5366,"w":0.93,"par":["MAN","GA"],"foto":"f1","um":true,"antes":"CREME DE","ing":[["man1",0.42,-0.4,0.2,14,1]],"veu":0.3},
 ];
 const ZERO = [
-  {"linha":"Zero lactose","nome":"Uva","tipo":"Zero lactose, pote de 2 litros","c":"#cfe08a","t":"#3a1a5e","pic":"b-gtuva","asp":1.2,"w":0.93,"foto":"f43","antes":"ZERO LACTOSE"},
-  {"linha":"Zero lactose","nome":"Limão","tipo":"Zero lactose, pote de 2 litros","c":"#ffcf3d","t":"#2c7a1f","pic":"b-gzlim","asp":0.9513,"w":0.86,"foto":"f31","antes":"ZERO LACTOSE"},
-  {"linha":"Zero lactose","nome":"Abacaxi","tipo":"Zero lactose, pote de 2 litros","c":"#1f49b6","t":"#ffd94a","pic":"b-gtabac","asp":1.1338,"w":0.94,"foto":"f27","antes":"ZERO LACTOSE"},
-  {"linha":"Zero lactose","nome":"Chocolate com morango","tipo":"Zero lactose, pote de 2 litros","c":"#ffb9c8","t":"#7a1420","pic":"b-gtcmor","asp":1.17,"w":0.94,"foto":"f22","antes":"ZERO LACTOSE","par":["CHOCOLATE","MORANGO"]},
-  {"linha":"Zero açúcar","nome":"Chocolate","tipo":"Zero açúcar, pote de 2 litros","c":"#8fd6c8","t":"#4a1c12","pic":"b-gtchoc","asp":1.1468,"w":0.94,"foto":"f22","antes":"ZERO AÇÚCAR","par":["CHOCO","LATE"],"um":true},
-  {"linha":"Zero açúcar","nome":"Maracujá","tipo":"Zero açúcar, pote de 2 litros","c":"#5b2a86","t":"#ffd23c","pic":"b-gtmara","asp":1.1468,"w":0.94,"foto":"f32","antes":"ZERO AÇÚCAR","par":["MARA","CUJÁ"],"um":true},
-  {"linha":"Zero açúcar","nome":"Morango","tipo":"Zero açúcar, pote de 2 litros","c":"#ffe08a","t":"#c1122c","pic":"b-gtmora","asp":1.1468,"w":0.94,"foto":"f20","antes":"ZERO AÇÚCAR"},
-];
-const POTINHOS = [
-  {"nome":"Mega trufa","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#12a09b","t":"#fff1d6","pic":"b-gdmega","asp":1.2195,"w":0.94,"foto":"f25","par":["MEGA","TRUFA"]},
-  {"nome":"Morango","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#ffd94a","t":"#c1122c","pic":"b-gdmora","asp":1.1709,"w":0.94,"foto":"f20"},
-  {"nome":"Flocos","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#a3213f","t":"#fff6e6","pic":"b-gdfloc","asp":1.1709,"w":0.94,"foto":"f23"},
-  {"nome":"Napolitano","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#8fd6c8","t":"#7a1f2b","pic":"b-gd28np","asp":1.1288,"w":0.94,"par":["NAPO","LITANO"],"um":true},
-  {"nome":"Chocolate ao leite","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#f0a53a","t":"#4a1c12","pic":"b-gdchoc","asp":1.1709,"w":0.94,"foto":"f22","par":["CHOCO","LATE"],"um":true},
-  {"nome":"Coco","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#1f5fa8","t":"#ffffff","pic":"b-gdcoco","asp":1.1709,"w":0.94,"foto":"f14"},
-  {"nome":"Açaí com banana","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#cfe04a","t":"#3b1030","pic":"b-gdacaib","asp":1.1709,"w":0.94,"foto":"f24","par":["AÇAÍ","BANANA"]},
-  {"nome":"Creme","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#d5382c","t":"#fff0b8","pic":"b-gdcreme","asp":1.1709,"w":0.94},
-  {"nome":"Doce de leite","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#12694a","t":"#f0c48a","pic":"b-gddoce","asp":1.5101,"w":0.94,"foto":"f12","par":["DOCE","DE LEITE"]},
-  {"nome":"Mousse de limão","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML, MOUSSE DE","c":"#ff9ab0","t":"#1f6b1c","pic":"b-gdmlim","asp":1.1709,"w":0.94,"foto":"f11w","par":["LI","MÃO"],"um":true},
-  {"nome":"Mousse de maracujá","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML, MOUSSE DE","c":"#5b2a86","t":"#ffd23c","pic":"b-gdmmara","asp":1.1709,"w":0.94,"foto":"f8w","par":["MARA","CUJÁ"],"um":true},
-  {"nome":"Amendoim","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#ffcf6b","t":"#8a2415","pic":"b-gdamen","asp":1.1709,"w":0.94},
-  {"nome":"Choco Coco","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#0f7f7a","t":"#ffe9c9","pic":"b-gd27cc","asp":1.1811,"w":0.94,"par":["CHOCO","COCO"]},
-  {"nome":"Leite condensado","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#c23a6b","t":"#ffeec2","pic":"b-gdcond","asp":1.1709,"w":0.94,"par":["LEITE","CONDENSADO"]},
-  {"nome":"Chocolate branco","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#2036a0","t":"#fff0d8","pic":"b-gdcbra","asp":1.1709,"w":0.94,"par":["CHOCOLATE","BRANCO"]},
-  {"nome":"Queijo com doce de leite","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#6b1430","t":"#f0c48a","pic":"b-gdqdoce","asp":1.5101,"w":0.94,"foto":"f12","par":["QUEIJO","DOCE DE LEITE"]},
-  {"nome":"Queijo com goiabada","tipo":"Sorvete, potinho de 200 ml","antes":"200 ML","c":"#14613a","t":"#ffb3ae","pic":"b-gdqgoi","asp":1.5101,"w":0.94,"foto":"f17","par":["QUEIJO","GOIABADA"]},
+  {"linha":"Zero lactose","nome":"Uva","tipo":"Zero lactose, 2 e 10 litros","c":"#cfe08a","t":"#3a1a5e","pic":"b-gtuva","asp":1.2,"w":0.93,"foto":"f43","antes":"ZERO LACTOSE","veu":0.1},
+  {"linha":"Zero lactose","nome":"Limão","tipo":"Zero lactose, 2 e 10 litros","c":"#ffd94a","t":"#2c7a1f","pic":"b-gzlim","asp":0.9513,"w":0.86,"foto":"f31","antes":"ZERO LACTOSE","veu":0.45},
+  {"linha":"Zero lactose","nome":"Abacaxi","tipo":"Zero lactose, 2 e 10 litros","c":"#1f49b6","t":"#ffd94a","pic":"b-gtabac","asp":1.1338,"w":0.94,"foto":"f27","antes":"ZERO LACTOSE","veu":0.3},
+  {"linha":"Zero lactose","nome":"Chocolate com morango","tipo":"Zero lactose, 2 e 10 litros","c":"#ffb9c8","t":"#7a1420","pic":"b-gtcmor","asp":1.17,"w":0.94,"foto":"f22","antes":"ZERO LACTOSE","par":["CHOCOLATE","MORANGO"]},
+  {"linha":"Zero açúcar","nome":"Chocolate","tipo":"Zero açúcar, 2 e 10 litros","c":"#8fd6c8","t":"#4a1c12","pic":"b-gtchoc","asp":1.1468,"w":0.94,"foto":"f22","antes":"ZERO AÇÚCAR","par":["CHOCO","LATE"],"um":true},
+  {"linha":"Zero açúcar","nome":"Maracujá","tipo":"Zero açúcar, 2 e 10 litros","c":"#5b2a86","t":"#ffd23c","pic":"b-gtmara","asp":1.1468,"w":0.94,"foto":"f32","antes":"ZERO AÇÚCAR","par":["MARA","CUJÁ"],"um":true,"veu":0.1},
+  {"linha":"Zero açúcar","nome":"Morango","tipo":"Zero açúcar, 2 e 10 litros","c":"#ffe08a","t":"#c1122c","pic":"b-gtmora","asp":1.1468,"w":0.94,"foto":"f20","antes":"ZERO AÇÚCAR","veu":0.2},
 ];
 const POLPAS = [
-  {"nome":"Acerola","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#0c5a4a","t":"#ff5c50","pic":"b-polace","asp":0.99,"w":0.86,"foto":"f18","ing":[["aca2",-0.36,-0.28,0.17,-14,0],["aca4",0.43,0.38,0.13,20,1]]},
-  {"nome":"Abacaxi","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#d5382c","t":"#ffd94a","pic":"b-polaba","asp":0.9171,"w":0.81,"foto":"f27"},
+  {"nome":"Acerola","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#bfe3d2","t":"#a60f1d","pic":"b-polace","asp":0.99,"w":0.86,"foto":"f18","ing":[["aca2",-0.36,-0.28,0.17,-14,0],["aca4",0.43,0.38,0.13,20,1]],"veu":0.05},
+  {"nome":"Abacaxi","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#3b1a5e","t":"#ffd94a","pic":"b-polaba","asp":0.9171,"w":0.81,"foto":"f27"},
   {"nome":"Abacaxi com hortelã","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#c9ecd6","t":"#0f5c3b","pic":"b-pabacaxih","asp":0.9393,"w":0.82,"foto":"f42","par":["ABACAXI","HORTELÃ"]},
   {"nome":"Acerola com laranja","tipo":"Polpa de fruta, 100 g","antes":"POLPA DE","c":"#5b2a86","t":"#ffb04a","pic":"b-pacerolal","asp":0.9393,"w":0.82,"foto":"f40","ing":[["lar1",-0.36,-0.28,0.17,0,0],["aca4",0.43,0.38,0.13,20,1]],"par":["ACEROLA","LARANJA"]},
   {"nome":"Açaí","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#cfe04a","t":"#3b1030","pic":"b-pacai","asp":0.9393,"w":0.82,"foto":"f24","ing":[["aco2",-0.36,-0.28,0.12,0,0],["aco3",0.43,0.38,0.09,40,1]]},
   {"nome":"Caju","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#0f7f7a","t":"#ffe45c","pic":"b-pcaju","asp":0.9393,"w":0.82,"foto":"f41","ing":[["caj1",-0.36,-0.26,0.24,-14,0]]},
   {"nome":"Goiaba","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#14613a","t":"#ff9aa8","pic":"b-pgoiaba","asp":0.9393,"w":0.82,"foto":"f17","ing":[["goi2",-0.36,-0.28,0.19,-12,0]]},
-  {"nome":"Graviola","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#f2b8c6","t":"#1f7a3a","pic":"b-pgraviola","asp":0.9393,"w":0.82,"foto":"f38","ing":[["gra1",-0.35,-0.28,0.22,-8,0]]},
-  {"nome":"Limão","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#ffdf6b","t":"#2c7a1f","pic":"b-plimao","asp":0.9393,"w":0.82,"foto":"f31","ing":[["lin2",-0.36,-0.28,0.16,0,0],["lin3",0.43,0.39,0.12,20,1]]},
+  {"nome":"Graviola","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#c9ecd6","t":"#1f7a3a","pic":"b-pgraviola","asp":0.9393,"w":0.82,"foto":"f38","ing":[["gra1",-0.35,-0.28,0.22,-8,0]],"veu":0.45},
+  {"nome":"Limão","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#ffe08a","t":"#2c7a1f","pic":"b-plimao","asp":0.9393,"w":0.82,"foto":"f31","ing":[["lin2",-0.36,-0.28,0.16,0,0],["lin3",0.43,0.39,0.12,20,1]],"veu":0.45},
   {"nome":"Mamão","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#0f6a70","t":"#ffa35c","pic":"b-pmamao","asp":0.9393,"w":0.82},
   {"nome":"Mamão com laranja","tipo":"Polpa de fruta, 100 g","antes":"POLPA DE","c":"#a3213f","t":"#ffc078","pic":"b-pmamaol","asp":0.9393,"w":0.82,"foto":"f40","ing":[["lar1",-0.36,-0.28,0.17,0,0]],"par":["MAMÃO","LARANJA"]},
-  {"nome":"Manga","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#c4202f","t":"#ffc25a","pic":"b-pmanga","asp":0.9393,"w":0.82,"foto":"f1","ing":[["man1",-0.35,-0.28,0.2,-14,0]]},
+  {"nome":"Manga","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#1f49b6","t":"#ffc25a","pic":"b-pmanga","asp":0.9393,"w":0.82,"foto":"f1","ing":[["man1",-0.35,-0.28,0.2,-14,0]]},
   {"nome":"Maracujá","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#3b1a5e","t":"#ffd23c","pic":"b-pmaracuja","asp":0.9393,"w":0.82,"foto":"f32","ing":[["mar1",-0.36,-0.28,0.18,-10,0]]},
-  {"nome":"Morango","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#f7a8b8","t":"#c1122c","pic":"b-polmor","asp":0.9524,"w":0.84,"foto":"f20","ing":[["mor1",-0.36,-0.28,0.2,-14,0],["mor3",0.43,0.38,0.13,20,1]]},
+  {"nome":"Morango","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#ffd94a","t":"#c1122c","pic":"b-polmor","asp":0.9524,"w":0.84,"foto":"f20","ing":[["mor1",-0.36,-0.28,0.2,-14,0],["mor3",0.43,0.38,0.13,20,1]],"veu":0.25},
   {"nome":"Uva","tipo":"Polpa de fruta, 100 g e 1 kg","antes":"POLPA DE","c":"#cfe08a","t":"#3a1a5e","pic":"b-puva","asp":0.9393,"w":0.82,"foto":"f30"},
 ];
 const SUCOS = [
-  {"nome":"Maracujá","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#5b2a86","t":"#ffd23c","pic":"b-smaracuja","asp":0.4375,"w":0.56,"foto":"f32","ing":[["mar1",-0.78,0.0,0.62,-12,1],["mar1",0.8,-0.3,0.36,130,0],["mar1",0.78,0.3,0.44,20,1]]},
+  {"nome":"Maracujá","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#5b2a86","t":"#ffd23c","pic":"b-smaracuja","asp":0.4375,"w":0.56,"foto":"f32","ing":[["mar1",-0.78,0.0,0.62,-12,1],["mar1",0.8,-0.3,0.36,130,0],["mar1",0.78,0.3,0.44,20,1]],"veu":0.1},
   {"nome":"Uva","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#ffd23c","t":"#4a1a5e","pic":"b-suva","asp":0.4375,"w":0.56,"foto":"f43","ing":[["cac1",-0.74,0.0,1.05,-8,1],["uvf1",0.8,-0.28,0.42,20,0],["cac1",0.8,0.24,0.72,14,1]]},
-  {"nome":"Limão","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#1f49b6","t":"#d9f06a","pic":"b-slimao","asp":0.4375,"w":0.56,"foto":"f31","ing":[["lin2",-0.78,0.0,0.5,0,1],["lin3",0.8,-0.3,0.4,20,0],["lin2",0.8,0.3,0.42,90,1]]},
-  {"nome":"Goiaba","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#cfe04a","t":"#b3243f","pic":"b-sgoiaba","asp":0.4375,"w":0.56,"foto":"f17","ing":[["goi1",-0.76,0,0.62,-14,1],["goi2",0.8,-0.3,0.42,20,0],["goi1",0.8,0.3,0.46,120,1]]},
-  {"nome":"Acerola","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#8fd6c8","t":"#a60f1d","pic":"b-sacerola","asp":0.4375,"w":0.56,"foto":"f18","ing":[["aca2",-0.78,0.0,0.5,-14,1],["aca4",0.8,-0.3,0.32,20,0],["aca1",0.8,0.3,0.42,12,1]]},
-  {"nome":"Manga","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#0f6b57","t":"#ffc25a","pic":"b-smanga","asp":0.4375,"w":0.56,"foto":"f1","ing":[["man1",-0.76,0.0,0.66,-14,1],["man1",0.8,0.28,0.48,150,1]]},
+  {"nome":"Limão","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#1f49b6","t":"#d9f06a","pic":"b-slimao","asp":0.4375,"w":0.56,"foto":"f31","ing":[["lin2",-0.78,0.0,0.5,0,1],["lin3",0.8,-0.3,0.4,20,0],["lin2",0.8,0.3,0.42,90,1]],"veu":0.3},
+  {"nome":"Goiaba","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#cfe04a","t":"#b3243f","pic":"b-sgoiaba","asp":0.4375,"w":0.56,"foto":"f17","ing":[["goi1",-0.76,0,0.62,-14,1],["goi2",0.8,-0.3,0.42,20,0],["goi1",0.8,0.3,0.46,120,1]],"veu":0.15},
+  {"nome":"Acerola","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#8fd6c8","t":"#a60f1d","pic":"b-sacerola","asp":0.4375,"w":0.56,"foto":"f18","ing":[["aca2",-0.78,0.0,0.5,-14,1],["aca4",0.8,-0.3,0.32,20,0],["aca1",0.8,0.3,0.42,12,1]],"veu":0.2},
+  {"nome":"Manga","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#3b1a5e","t":"#ffc25a","pic":"b-smanga","asp":0.4375,"w":0.56,"foto":"f1","ing":[["man1",-0.76,0.0,0.66,-14,1],["man1",0.8,0.28,0.48,150,1]]},
   {"nome":"Caju","tipo":"Suco natural, 300 ml","antes":"SUCO DE","c":"#a3213f","t":"#ffe45c","pic":"b-scaju","asp":0.4375,"w":0.56,"foto":"f41","ing":[["caj1",-0.76,0.0,0.8,-14,1],["caj1",0.8,-0.26,0.48,24,0],["caj1",0.8,0.28,0.56,160,1]]},
 ];
 const rodas = [];
 function roda(sel, lista, o) {
   const el = $(sel), palco = $('.palco', el), cv = $('.letras', el), fx = cv.getContext('2d', { alpha: false }), n = lista.length, m = (i) => ((i % n) + n) % n;
   const tras = $('.tras', el), frente = $('.frente', el), tipo = $('.tipo', el), conta = $('.conta-s', el), pe = $('.ficha', el), faixa = $('.linhas-n', el), nomes = [...new Set(lista.map((f) => f.linha))], ini = nomes.map((q) => lista.findIndex((f) => f.linha === q));
-  let V = {}, p = 0, alvo = 0, nasc = o.abre && !calm ? 0 : 1, suja = true, camada = [], mostra = -1, longe = true, G = null, tG = null, mexeu = calm, dica = 0, vira = 0, ult = 0, ptx = 0, pt = 0;
+  let V = {}, p = o.ini || 0, alvo = p, nasc = o.abre && !calm ? 0 : 1, suja = true, camada = [], mostra = -1, longe = true, G = null, tG = null, sem = false, mexeu = calm, dica = 0, vira = 0, ult = 0, ptx = 0, pt = 0;
   const pecas = {};
   // ---------- medidas ----------
   function lay() {
@@ -618,7 +607,7 @@ function roda(sel, lista, o) {
     c.setTransform(k, 0, 0, k, 0, 0); c.globalCompositeOperation = 'source-over'; c.clearRect(0, 0, W, H);
     if (foto && pull <= 0) { cover(c, foto, 0, 0, W, H, z, 0.5); return L.cv; }
     c.save(); c.translate(px, py); c.scale(S, S); c.translate(-px, -py); c.fillStyle = f.t; f.runs.forEach((r) => { c.font = `${r.fs}px Anton`; c.fillText(r.t, r.x, r.b); }); c.restore();
-    if (foto) { const b = f.area, x0 = Math.max(0, px + (b[0] - px) * S), y0 = Math.max(0, py + (b[1] - py) * S), x1 = Math.min(W, px + (b[2] - px) * S), y1 = Math.min(H, py + (b[3] - py) * S); c.globalCompositeOperation = 'source-in'; cover(c, foto, x0, y0, x1 - x0, y1 - y0, z, 0.5); }
+    if (foto) { const b = f.area, x0 = Math.max(0, px + (b[0] - px) * S), y0 = Math.max(0, py + (b[1] - py) * S), x1 = Math.min(W, px + (b[2] - px) * S), y1 = Math.min(H, py + (b[3] - py) * S); c.globalCompositeOperation = 'source-in'; cover(c, foto, x0, y0, x1 - x0, y1 - y0, z, 0.5); if (f.veu) { c.globalCompositeOperation = 'source-atop'; c.globalAlpha = f.veu * pull; c.fillStyle = f.t; c.fillRect(x0, y0, x1 - x0, y1 - y0); c.globalAlpha = 1; } }
     c.globalCompositeOperation = 'destination-over';
     // a roda: um disco claro atrás, por onde os palitos passam
     const R = o.gelo ? V.d ? H * 0.95 : W * 0.95 : V.d ? H * 0.62 : W * 0.6, cy = o.gelo ? f.y + f.h * 0.5 + R * 0.62 : f.y + f.h * 0.12, lz = c.createRadialGradient(f.x, cy, R * 0.2, f.x, cy, R);
@@ -652,7 +641,7 @@ function roda(sel, lista, o) {
       G.limpa(W, H);
       vai.forEach(({ f, d, q }) => { const lado = D ? 1 - ease(0.45, 0.95, -d) : 1; if (lado < 0.02) return; const v = calm ? 0 : Math.sin(t * 0.7 + 0.6) * 0.32 + ptx * 0.35; G.desenha({ n: f.n, x: q.x, y: q.y + (1 - sobe) * H * 0.9 + (calm ? 0 : Math.sin(t * 1.1) * 4), h: q.h, rz: -q.a - (1 - sobe) * 0.5, ry: d * 5.55 + v * (1 - Math.min(1, Math.abs(d)) * 0.5) + 0.22 - (1 - sobe) * 5 + vira, rx: calm ? 0 : Math.sin(t * 0.53) * 0.07, z: -Math.abs(d) * q.h * 0.5, alfa: lado, sombra: 0.25, corte: D ? null : [H - 262, H - 150, ease(0.35, 0.8, Math.abs(d))], t }); });
     } else vai.forEach(({ i, f, d, q }) => {
-      const pic = o.gelo ? 'q-' + f.n : f.pic, asp = o.gelo ? 0.32 : f.asp, h = o.gelo ? q.h * 1.4 : q.h, y = (o.gelo ? q.y + q.h * 0.18 : q.y) + (1 - sobe) * H + (calm ? 0 : Math.sin(t * 1.0 + i) * 5 * (1 - Math.min(1, Math.abs(d)))), r = (q.a * 180) / Math.PI + (calm ? 0 : Math.sin(t * 0.6 + i) * 1.2), a = (1 - ease(1.05, 1.5, Math.abs(d))) * (D ? 1 - ease(0.45, 0.95, -d) : 1);
+      const pic = o.gelo ? 'q-' + f.n : f.pic, asp = o.gelo ? 0.32 : f.asp, h = o.gelo ? q.h * 1.4 : q.h, y = (o.gelo ? q.y + q.h * 0.18 : q.y) + (1 - sobe) * H + (calm ? 0 : Math.sin(t * 1.0 + i) * 5 * (1 - Math.min(1, Math.abs(d)))), r = (q.a * 180) / Math.PI + (calm ? 0 : Math.sin(t * 0.6 + i) * 1.2), a = (1 - ease(1.05, 1.5, Math.abs(d))) * (D || o.gelo ? 1 - ease(0.45, 0.95, -d) : 1);
       if (!o.gelo) { const s = peca('s' + i, f.som || 'z-' + f.pic.slice(2), tras, 'som'), mg = (h * 20) / 220; poe(s, q.x + h * 0.045, y + h * 0.06, h * asp + 2 * mg, h + 2 * mg, r, a * 0.42); }
       const e = peca('p' + i, pic, tras); poe(e, q.x, y, h * asp, h, r, a); e.style.zIndex = Math.abs(d) < 0.5 ? 2 : 1;
     });
@@ -710,14 +699,18 @@ function roda(sel, lista, o) {
   palco.addEventListener('pointerup', solta); palco.addEventListener('pointercancel', solta); palco.addEventListener('dragstart', (e) => e.preventDefault());
   $$('.passa button', el).forEach((b) => b.addEventListener('click', () => vai(+b.value)));
   el.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(d); } });
-  if (faixa) $$('button', faixa).forEach((b, l) => b.addEventListener('click', () => salta(ini[l])));
+  if (faixa) $$('button', faixa).forEach((b, l) => b.addEventListener('click', () => {
+    // nos sorvetes, trocar o tamanho mantém o sabor quando ele existe
+    const at = lista[m(Math.round(alvo))], i = o.tamanho ? lista.findIndex((f) => f.linha === nomes[l] && f.nome === at.nome) : -1;
+    if (at.linha !== nomes[l]) salta(i < 0 ? ini[l] : i);
+  }));
   const r = {
     el, lay, passo, salta, suja() { suja = true; }, vis(b) { vis = b; if (b) suja = true; }, get visto() { return vis; },
     perto(b) {
       if (b === !longe) return; longe = !b;
       if (b) {
-        if (o.gelo && !tG) { tG = $('.gelo', el); try { G = new Gelo(tG, () => { suja = true; }); if (!G.ok) G = null; } catch (x) { G = null; } if (!G) tG.remove(), (tG = null); }
-        lay(); img(arq(lista[0])); if (G) G.sabor(lista[0].n);
+        if (o.gelo && !tG && !sem) { tG = $('.gelo', el); try { G = new Gelo(tG, () => { suja = true; }); if (!G.ok) G = null; } catch (x) { G = null; } if (!G) { tG.remove(); tG = null; sem = true; } }
+        lay(); const f = lista[m(Math.round(alvo))]; if (f.foto) img(arq(f)); if (G) G.sabor(f.n);
       } else { cv.width = cv.height = 1; camada = []; if (tG) tG.width = tG.height = 1; }
     },
     estado: (q) => { if (q !== undefined) { p = alvo = q; nasc = 1; mexeu = true; suja = true; } return { p, alvo, nasc, gl: !!G }; },
@@ -749,6 +742,7 @@ function forma(sel) {
       const en = calm ? 0 : ease(0.8 + i * 0.075, 1.24 + i * 0.075, u), a = a0 + gira + en * 2.4, R = r0 * (1 - en) * (0.86 + 0.14 * Math.sin(tt * 0.5 + i)), L = Math.min(h, W * 0.98) * tam * (1 - en * 0.72), w = AS[nm] >= 1 ? L : L * AS[nm], hh = w / AS[nm], X = x + Math.cos(a) * R * (d ? W * 0.58 : W * 0.6), Y = y + Math.sin(a) * R * h * (Math.sin(a) < 0 ? (d ? 0.8 : 0.56) : 0.9) - en * (1 - en) * h * 0.5 - en * h * 0.12;
       e.style.width = w + 'px'; e.style.transform = `translate3d(${(X - w / 2).toFixed(1)}px,${(Y - hh / 2).toFixed(1)}px,0) rotate(${((a * 40 + i * 50 + Math.sin(tt * 0.6 + i) * 8) % 360).toFixed(1)}deg)`; const o = calm ? 0 : 1 - ease(0.5, 0.82, en); e.style.opacity = o.toFixed(2); e.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     });
+    if (!G) cv.style.opacity = nv.toFixed(2);
     if (G && G.ok) { G.limpa(W, V.HH); const vd = ease(0.55, 0.85, u) * (1 - ease(1.7, 1.95, u)), po = calm ? 1 : ease(1.5, 1.85, u); if (vd > 0.01 || nv > 0) G.desenha({ n: 'morango', x, y: y + Math.sin(tt * 1.1) * 4, h: h * (1 + 0.05 * ease(1.8, 2.3, u)), ry: 0.2 + Math.sin(tt * 0.7) * 0.3 + (1 - ease(0.9, 2.05, u)) * -6.28, rz: Math.sin(tt * 0.5) * 0.03, nivel: nv, vidro: vd * 0.95, palito: po < 0.02 ? 0 : po, sombra: 0.24 * nv, t: tt }); }
     li.forEach((q, i) => { const a = ease(2.02 + i * 0.14, 2.26 + i * 0.14, u), l = $$('path', sv)[i], c = $$('circle', sv)[i]; q.style.opacity = a.toFixed(2); l.style.strokeDashoffset = (1 - a) * l.dataset.l; c.style.opacity = a > 0.02 ? 1 : 0; });
   }
@@ -762,14 +756,12 @@ function forma(sel) {
 document.documentElement.classList.add('js');
 let pronto = false;
 const R1 = roda('.picoles', PICOLES, { gelo: true, abre: true });
-const R2 = roda('.sorvetes', SORVETES, { });
+const R2 = roda('.sorvetes', SORVETES, { ini: 23, tamanho: true });
 const R3 = roda('.polpas', POLPAS, { });
 const R4 = roda('.sucos', SUCOS, { });
 const R5 = roda('.cremes', CREMES, { });
 const R6 = roda('.zero', ZERO, { });
-const R7 = roda('.potinhos', POTINHOS, { });
-const R8 = roda('.dez', DEZ, { });
-const RD = { dez: R8, potinhos: R7, zero: R6, cremes: R5, picoles: R1, sorvetes: R2, polpas: R3, sucos: R4 };
+const RD = { zero: R6, cremes: R5, picoles: R1, sorvetes: R2, polpas: R3, sucos: R4 };
 const filmes = {
   forma: forma('.forma'),
   napo: filme('.napo', { pre: 'u', pos: NAPO, H: 1885, topo: 674, alto: 0.44, len: 1.3, nome: ['NAPO', 'LITANO'], nomeT: ['NAPOLITANO'], cor: '#ffd9e4', campo: '#2c0a12', leg: 'Sorvete, 2 litros' }),
@@ -787,7 +779,7 @@ function loadIf() {
 }
 function layout() { vM.lay(); rodas.forEach((q) => q.lay()); Object.values(filmes).forEach((f) => f.lay()); loadIf(); read(); scenes.forEach((s) => (s.dirty = true)); }
 const io = new IntersectionObserver((es) => { visto = true; es.forEach((e) => near[e.isIntersecting ? 'add' : 'delete'](e.target.classList[0])); loadIf(); }, { rootMargin: '180% 0%' });
-['.picoles', '.forma', '.recheios', '.napo', '.sorvetes', '.potinhos', '.dez', '.zero', '.acai', '.cremes', '.polpas', '.sucos'].forEach((s) => io.observe($(s)));
+['.picoles', '.forma', '.recheios', '.napo', '.sorvetes', '.zero', '.acai', '.cremes', '.polpas', '.sucos'].forEach((s) => io.observe($(s)));
 const iv = new IntersectionObserver((es) => es.forEach((e) => RD[e.target.classList[0]].vis(e.isIntersecting)), { rootMargin: '4% 0%' });
 rodas.forEach((q) => iv.observe(q.el));
 addEventListener('scroll', read, { passive: true });
@@ -855,3 +847,13 @@ $$('.falar form').forEach((f) => f.addEventListener('submit', async (e) => {
 const folhas = $('.folhas');
 $$('.grade button').forEach((b) => b.addEventListener('click', () => { const s = $('.picoles'); s.scrollIntoView({ behavior: 'auto' }); R1.salta(+b.dataset.p); }));
 $$('.setas button').forEach((b) => b.addEventListener('click', () => folhas.scrollBy({ left: +b.value * (folhas.firstElementChild.offsetWidth + 20), behavior: calm ? 'auto' : 'smooth' })));
+
+// "Ver todos" abre o catálogo já na linha certa
+$$('a[data-folha]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); const l = folhas.children[+a.dataset.folha]; $('.catalogo').scrollIntoView({ behavior: 'instant', block: 'start' }); folhas.scrollTo({ left: l.offsetLeft - folhas.firstElementChild.offsetLeft, behavior: 'instant' }); }));
+// Linhas que não cabem na tela: a ponta esmaece e uma seta mostra que tem mais
+$$('.linhas-n').forEach((f) => {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'mais-l'; b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); b.innerHTML = '<span>→</span>'; f.after(b);
+  const ve = () => { const tem = f.scrollWidth - f.clientWidth - f.scrollLeft > 12; f.classList.toggle('corta', tem); b.hidden = !tem; };
+  b.addEventListener('click', () => f.scrollBy({ left: f.clientWidth * 0.6, behavior: calm ? 'auto' : 'smooth' }));
+  f.addEventListener('scroll', ve, { passive: true }); addEventListener('resize', ve); if (document.fonts) document.fonts.ready.then(ve); ve();
+});
