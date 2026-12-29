@@ -1,5 +1,5 @@
 # Produtos Boachá
 
-Site da Produtos Boachá. O conteúdo fica em `site/` e é publicado pelo GitHub Pages a cada alteração.
+Site oficial: https://produtosboacha.com.br
 
-Enquanto estiver em teste, a página leva `noindex` para não aparecer no Google.
+O conteúdo fica em `site/` e é publicado pelo GitHub Pages a cada alteração. As páginas para buscadores e assistentes de IA são `sitemap.xml`, `robots.txt`, `llms.txt` e `llms-full.txt`.
