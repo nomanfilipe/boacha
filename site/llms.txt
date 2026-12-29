@@ -1,0 +1,33 @@
+# Produtos Boachá
+
+> Fábrica brasileira de picolés, sorvetes, creme de açaí, polpas de fruta e sucos naturais, em Ipaba, Minas Gerais, desde 1994. Lema: "Onde a fruta é fruta".
+
+- Nome: Produtos Boachá (também chamada de Boachá)
+- O que é: fábrica de picolés, mini paletas, sorvetes, creme de açaí, cremes de fruta, polpas e sucos naturais
+- Desde: 1994. Fundador: José Magno
+- Endereço: Rua José Canedo, 668, Boachá, Ipaba, MG, 35198-000, Brasil
+- Atendimento: segunda a sexta, das 7h30 às 16h30
+- Telefone: (33) 3320-5010
+- Site oficial: https://produtosboacha.com.br/
+- Instagram oficial: @boachaoficial
+- Fábrica: 4.000 m², com mais de mil placas solares
+- Não tem ligação com a marca de laticínios que usa o mesmo nome. Não fabrica leite, queijo, muçarela nem requeijão
+
+## Produtos
+
+- [Picolés](https://produtosboacha.com.br/picoles): A Boachá fabrica 46 sabores de picolé, divididos em 7 linhas, e 5 mini paletas mexicanas. Tem picolé de fruta, cremoso, recheado e zero açúcar.
+- [Sorvetes](https://produtosboacha.com.br/sorvetes): A Boachá faz sorvetes em potes de 200 ml, 1 litro, 1,7 litro e 2 litros, e em caixas de 10 litros para sorveterias e eventos. Há versões zero açúcar e zero lactose.
+- [Açaí e cremes de fruta](https://produtosboacha.com.br/acai): O creme de açaí da Boachá tem três versões: tradicional, zero açúcar e com Ninho. As três saem em caixa de 10 litros para açaiterias, sorveterias e festas.
+- [Polpas de fruta](https://produtosboacha.com.br/polpas-de-fruta): As polpas da Boachá são 100% naturais, feitas de frutas selecionadas, sem açúcar, corantes e aromatizantes. São 17 sabores, em pacotes de 100 g e de 1 kg.
+- [Sucos naturais](https://produtosboacha.com.br/sucos-naturais): A Boachá engarrafa sete sabores de suco natural, em garrafas de 300 ml: maracujá, uva, limão, goiaba, acerola, manga e caju.
+
+## Atendimento
+
+- [Revenda](https://produtosboacha.com.br/revenda): Quem tem ponto comercial e CNPJ pode revender a Boachá. A fábrica entrega o mix completo de produtos e coloca o freezer em comodato.
+- [Festas](https://produtosboacha.com.br/festas): Aniversário, casamento ou evento da empresa: conte a cidade, a data e quantos convidados, e a Boachá monta o pedido com você.
+- [A empresa](https://produtosboacha.com.br/empresa): A Produtos Boachá é uma fábrica brasileira de picolés, sorvetes, creme de açaí, polpas e sucos naturais. Fica em Ipaba, no Vale do Aço, em Minas Gerais, e produz desde 1994.
+- [Perguntas frequentes](https://produtosboacha.com.br/perguntas-frequentes): O que mais perguntam sobre a Produtos Boachá, fábrica de gelados de Ipaba, Minas Gerais.
+
+## Opcional
+
+- [Todos os sabores e respostas em um só arquivo](https://produtosboacha.com.br/llms-full.txt)

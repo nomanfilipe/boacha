@@ -65,7 +65,10 @@ void main(){
 class Gelo {
   constructor(cv, aviso) {
     this.cv = cv; this.aviso = aviso || (() => {}); this.tex = {}; this.ok = false;
-    const gl = (this.gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' }));
+    let gl = cv.getContext('webgl2', { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
+    // sem placa de vídeo (robôs de busca, máquinas virtuais) fica a foto parada, bem mais leve
+    if (gl && !/[?&]3d/.test(location.search)) { const d = gl.getExtension('WEBGL_debug_renderer_info'); if (/swiftshader|llvmpipe|software|basic render/i.test(gl.getParameter(d ? d.UNMASKED_RENDERER_WEBGL : gl.RENDERER))) gl = null; }
+    this.gl = gl;
     if (!gl) return;
     cv.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ok = false; });
     cv.addEventListener('webglcontextrestored', () => { this.tex = {}; this.monta(); this.aviso(); });

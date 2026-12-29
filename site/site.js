@@ -806,6 +806,9 @@ abas.forEach((b, i) => {
 });
 // Links como "Leve o freezer" abrem o formulário certo e vão direto até ele
 $$('a[data-aba]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); aba(a.dataset.aba); if (a.dataset.aba === 'revenda') { const so = a.dataset.freezer === 'acai'; $$('#revenda [name=Freezer]').forEach((x) => { x.checked = /açaí/.test(x.value) === so; }); } fala.scrollIntoView({ behavior: 'instant', block: 'start' }); }));
+// Endereços como /#revenda e /#festa abrem o formulário certo
+const vaiForm = () => { const id = { '#revenda': 'revenda', '#festa': 'festa', '#contato': 'contato-f' }[location.hash]; if (id && aba(id)) fala.scrollIntoView({ behavior: 'instant', block: 'start' }); };
+addEventListener('hashchange', vaiForm); if (location.hash) { vaiForm(); addEventListener('load', () => { vaiForm(); setTimeout(vaiForm, 400); }); }
 $$('input[type="date"]').forEach((i) => { const d = new Date(); i.min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); });
 $$('input[type="tel"]').forEach((i) => i.addEventListener('input', () => i.setCustomValidity('')));
 const EMAIL = 'filipenoman@gmail.com';

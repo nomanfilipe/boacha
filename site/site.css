@@ -125,7 +125,7 @@ html:not(.js) .palco{display:none}
 .catalogo .btn-e{margin:30px var(--g) 0}
 .btn-e{background:#a60f1d;color:#fff}
 
-.falar{--f:#c94f00;background:var(--f);color:#fff;padding:92px var(--g) clamp(56px,7vw,100px);scroll-margin-top:0;transition:background .35s}
+.falar{--f:#bd4a00;background:var(--f);color:#fff;padding:92px var(--g) clamp(56px,7vw,100px);scroll-margin-top:0;transition:background .35s}
 .falar[data-aba=revenda]{--f:#0a5c9c}
 .falar[data-aba=festa]{--f:#b81a3e}
 .abas{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px;border-radius:32px;background:rgba(0,0,0,.22);max-width:560px}
@@ -140,7 +140,7 @@ html:not(.js) .palco{display:none}
 #festa .cheia{object-position:50% 66%}
 .falar form{display:grid;grid-template-columns:1fr;gap:16px}
 .falar label>span,legend{display:block;margin-bottom:6px;font-weight:700;font-size:16px}
-.falar small{font-size:14.5px;font-weight:500;opacity:.85}
+.falar small{font-size:14.5px;font-weight:500}
 .falar input:not([type=checkbox]),.falar textarea{width:100%;min-height:54px;padding:13px 16px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:500 17px/1.4 Figtree,sans-serif}
 .falar textarea{resize:vertical;display:block}
 .falar :is(input,textarea):focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -241,3 +241,4 @@ footer a{text-underline-offset:3px}
 
 /* celular: contador embaixo do nome, no lugar do antigo botão */
 @media not all and (min-width:900px) and (min-aspect-ratio:1/1){.conta-s{position:absolute;left:var(--g);bottom:26px}.tipo{margin-bottom:32px}}
+footer .paginas{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 22px}
