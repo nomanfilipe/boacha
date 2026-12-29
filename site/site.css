@@ -235,3 +235,5 @@ footer a{text-underline-offset:3px}
 .folha img.pote{object-fit:contain;object-position:50% 45%;width:92%;margin:10px 0 18px}
 .conta img.loja{width:100%;height:auto;border-radius:20px}
 @media (min-width:900px){.conta img.loja{height:auto;max-width:min(100%,62vh)}}
+
+.tras{isolation:isolate}
