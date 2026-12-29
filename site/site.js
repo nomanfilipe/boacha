@@ -38,9 +38,12 @@ function tick(t) {
   const raw = t - last, dt = Math.min(0.05, raw / 1000 || 0.016);
   last = t;
   for (const s of scenes) {
-    if (!s.seen) { s.u = s.goal; continue; }
+    if (!s.seen) { if (s.troca) s.u = s.troca(0, true); else s.u = s.goal; continue; }
     const before = s.u;
+    if (s.troca) { s.u = s.troca(dt); if (s.dirty || s.u !== before || s.live) { s.dirty = false; s.draw(s.u, t / 1000); } continue; }
     s.u = Math.abs(s.goal - s.u) < 0.0006 ? s.goal : mix(s.u, s.goal, 1 - Math.exp(-dt * 9));
+    // com limite de velocidade, uma rolagem forte não atropela a cena
+    if (s.vel && !calm) { const lim = s.vel * dt * Math.max(1, Math.abs(s.goal - before)); s.u = clamp(s.u, before - lim, before + lim); }
     if (s.dirty || s.u !== before || s.live) { s.dirty = false; s.draw(s.u, t / 1000); }
   }
   for (const q of rodas) q.passo(t / 1000, dt, raw / 1000 || 0.016);
@@ -271,8 +274,19 @@ function vitrine(sel, lista, t0, fim, abre) {
     }
     if (abre) show(abre, ease(0.86, 1, born) * (1 - ease(0.12, 0.36, u)), 0);
   }
-  const s = pin(sel, T(n - 1) + fim, draw);
+  const s = pin(sel, 0.25 + n, draw);
   s.live = !calm;
+  // DURA: segundos da troca; PAUSA: tempo mínimo de cada produto parado antes da próxima
+  const DURA = 1.25, PAUSA = 0.9, U = (i) => (i < 0 ? 0 : T(i) + 0.08);
+  let de = -1, para = -1, p = 1, pausa = 0;
+  s.troca = (dt, ja) => {
+    const alvo = Math.min(n - 1, Math.floor(s.goal - 0.12));
+    if (ja) { de = para = alvo; p = 1; pausa = 0; return U(alvo); }
+    if (p < 1) { p = Math.min(1, p + dt / (calm ? 0.01 : DURA)); if (p === 1) { de = para; pausa = de < 0 ? 0 : PAUSA; } }
+    else if (pausa > 0) pausa -= dt;
+    else if (alvo !== de) { para = de + Math.sign(alvo - de); p = 0; }
+    return mix(U(de), U(para), p < 1 ? mix(p, ease(0, 1, p), 0.5) : 1);
+  };
   const v = {
     s, lay, suja() { s.dirty = true; },
     // longe da tela devolve a memória das camadas; perto, volta ao tamanho certo
@@ -738,7 +752,7 @@ function forma(sel) {
     if (G && G.ok) { G.limpa(W, V.HH); const vd = ease(0.55, 0.85, u) * (1 - ease(1.7, 1.95, u)), po = calm ? 1 : ease(1.5, 1.85, u); if (vd > 0.01 || nv > 0) G.desenha({ n: 'morango', x, y: y + Math.sin(tt * 1.1) * 4, h: h * (1 + 0.05 * ease(1.8, 2.3, u)), ry: 0.2 + Math.sin(tt * 0.7) * 0.3 + (1 - ease(0.9, 2.05, u)) * -6.28, rz: Math.sin(tt * 0.5) * 0.03, nivel: nv, vidro: vd * 0.95, palito: po < 0.02 ? 0 : po, sombra: 0.24 * nv, t: tt }); }
     li.forEach((q, i) => { const a = ease(2.02 + i * 0.14, 2.26 + i * 0.14, u), l = $$('path', sv)[i], c = $$('circle', sv)[i]; q.style.opacity = a.toFixed(2); l.style.strokeDashoffset = (1 - a) * l.dataset.l; c.style.opacity = a > 0.02 ? 1 : 0; });
   }
-  const s = pin(sel, 2.75, draw); s.live = !calm;
+  const s = pin(sel, 2.75, draw); s.live = !calm; s.vel = 0.9;
   return {
     s, lay, load() { if (perto) return; perto = true; if (!G) { try { G = new Gelo(cv, () => { s.dirty = true; }); } catch (e) { G = null; } if (!G || !G.ok) { G = null; el.classList.add('sem3d'); } else G.sabor('morango'); } lay(); },
     solta() { if (!perto) return; perto = false; cv.width = cv.height = 1; V = {}; },

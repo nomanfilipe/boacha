@@ -242,3 +242,7 @@ footer a{text-underline-offset:3px}
 /* celular: contador embaixo do nome, no lugar do antigo botão */
 @media not all and (min-width:900px) and (min-aspect-ratio:1/1){.conta-s{position:absolute;left:var(--g);bottom:26px}.tipo{margin-bottom:32px}}
 footer .paginas{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px 22px}
+
+/* ritmo das cenas presas: mais rolagem por cena, para dar tempo de ler */
+.recheios{--ritmo:1.2}.forma{--ritmo:1.05}.filme{--ritmo:.85}
+html{overflow-x:clip}.falar input.oculto{position:absolute;left:0;top:0;width:1px;height:1px;min-height:0;padding:0;margin:0;border:0;opacity:0;pointer-events:none}
