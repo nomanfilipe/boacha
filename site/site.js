@@ -1,12 +1,4 @@
 'use strict';
-// ---------- Contato: um lugar só para trocar o número ----------
-const WHATSAPP = '553333205010';
-document.querySelectorAll('[data-wa]').forEach((a) => {
-  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(a.dataset.wa)}`;
-  a.target = '_blank';
-  a.rel = 'noopener';
-});
-
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -565,7 +557,7 @@ const SUCOS = [
 const rodas = [];
 function roda(sel, lista, o) {
   const el = $(sel), palco = $('.palco', el), cv = $('.letras', el), fx = cv.getContext('2d', { alpha: false }), n = lista.length, m = (i) => ((i % n) + n) % n;
-  const tras = $('.tras', el), frente = $('.frente', el), tipo = $('.tipo', el), conta = $('.conta-s', el), pede = $('.pede', el), pe = $('.ficha', el), faixa = $('.linhas-n', el), nomes = [...new Set(lista.map((f) => f.linha))], ini = nomes.map((q) => lista.findIndex((f) => f.linha === q));
+  const tras = $('.tras', el), frente = $('.frente', el), tipo = $('.tipo', el), conta = $('.conta-s', el), pe = $('.ficha', el), faixa = $('.linhas-n', el), nomes = [...new Set(lista.map((f) => f.linha))], ini = nomes.map((q) => lista.findIndex((f) => f.linha === q));
   let V = {}, p = 0, alvo = 0, nasc = o.abre && !calm ? 0 : 1, suja = true, camada = [], mostra = -1, longe = true, G = null, tG = null, mexeu = calm, dica = 0, vira = 0, ult = 0, ptx = 0, pt = 0;
   const pecas = {};
   // ---------- medidas ----------
@@ -662,7 +654,6 @@ function roda(sel, lista, o) {
     const i = m(Math.round(p)); if (i === mostra) return; mostra = i; const f = lista[i];
     tipo.innerHTML = ''; const b = document.createElement('b'); b.textContent = f.nome; tipo.append(b, document.createElement('br'), f.tipo); if (faixa) { const l = nomes.indexOf(f.linha), q = lista.filter((g) => g.linha === f.linha).length; conta.textContent = `${i - ini[l] + 1} de ${q}`; $$('button', faixa).forEach((b, z) => { b.setAttribute('aria-pressed', z === l); if (z === l && +faixa.dataset.l !== l) { faixa.dataset.l = l; faixa.scrollTo({ left: b.offsetLeft - (faixa.clientWidth - b.offsetWidth) / 2, behavior: calm || nasc < 1 ? 'auto' : 'smooth' }); } }); } else conta.textContent = `${i + 1} de ${n}`;
     const cl = parseInt(f.c.slice(1), 16), lum = ((cl >> 16) * 299 + ((cl >> 8) & 255) * 587 + (cl & 255) * 114) / 1000; el.style.setProperty('--tf', lum > 140 ? f.t : '#fff'); el.style.setProperty('--ff', lum > 140 ? '#fff' : f.c);
-    pede.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(o.pede(f))}`;
     if (nasc >= 1) [i, i + 1, i - 1, i + 2].forEach((j) => { const g = lista[m(j)]; if (g.foto) img(arq(g)); if (G) G.sabor(g.n); if (g.pic) img(g.pic); });
   }
   // ---------- quadro a quadro ----------
@@ -706,7 +697,6 @@ function roda(sel, lista, o) {
   $$('.passa button', el).forEach((b) => b.addEventListener('click', () => vai(+b.value)));
   el.addEventListener('keydown', (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); vai(d); } });
   if (faixa) $$('button', faixa).forEach((b, l) => b.addEventListener('click', () => salta(ini[l])));
-  pede.target = '_blank'; pede.rel = 'noopener';
   const r = {
     el, lay, passo, salta, suja() { suja = true; }, vis(b) { vis = b; if (b) suja = true; }, get visto() { return vis; },
     perto(b) {
@@ -757,14 +747,14 @@ function forma(sel) {
 // ---------- Liga tudo ----------
 document.documentElement.classList.add('js');
 let pronto = false;
-const R1 = roda('.picoles', PICOLES, { gelo: true, abre: true, pede: (f) => f.linha === 'Mini paletas' ? `Olá! Quero saber mais sobre a mini paleta ${f.nome}.` : `Olá! Quero saber mais sobre o picolé ${f.nome} (linha ${f.linha}).` });
-const R2 = roda('.sorvetes', SORVETES, { pede: (f) => `Olá! Quero saber mais sobre o sorvete de ${f.nome[0].toLowerCase() + f.nome.slice(1)}, ${f.tipo.slice(9)}.` });
-const R3 = roda('.polpas', POLPAS, { pede: (f) => `Olá! Quero saber mais sobre a polpa de ${f.nome.toLowerCase()}.` });
-const R4 = roda('.sucos', SUCOS, { pede: (f) => `Olá! Quero saber mais sobre o suco de ${f.nome.toLowerCase()}.` });
-const R5 = roda('.cremes', CREMES, { pede: (f) => `Olá! Quero saber mais sobre ${f.nome.startsWith('Caixa') ? 'o açaí na caixa de 10 litros' : 'o ' + f.nome[0].toLowerCase() + f.nome.slice(1)}.` });
-const R6 = roda('.zero', ZERO, { pede: (f) => `Olá! Quero saber mais sobre o sorvete ${f.linha.toLowerCase()} de ${f.nome.toLowerCase()}, pote de 2 litros.` });
-const R7 = roda('.potinhos', POTINHOS, { pede: (f) => `Olá! Quero saber mais sobre o sorvete de ${f.nome[0].toLowerCase() + f.nome.slice(1)}, potinho de 200 ml.` });
-const R8 = roda('.dez', DEZ, { pede: (f) => `Olá! Quero saber mais sobre o sorvete${f.linha.startsWith('Zero') ? ' ' + f.linha.toLowerCase() : ''} de ${f.nome[0].toLowerCase() + f.nome.slice(1)}, caixa de 10 litros.` });
+const R1 = roda('.picoles', PICOLES, { gelo: true, abre: true });
+const R2 = roda('.sorvetes', SORVETES, { });
+const R3 = roda('.polpas', POLPAS, { });
+const R4 = roda('.sucos', SUCOS, { });
+const R5 = roda('.cremes', CREMES, { });
+const R6 = roda('.zero', ZERO, { });
+const R7 = roda('.potinhos', POTINHOS, { });
+const R8 = roda('.dez', DEZ, { });
 const RD = { dez: R8, potinhos: R7, zero: R6, cremes: R5, picoles: R1, sorvetes: R2, polpas: R3, sucos: R4 };
 const filmes = {
   forma: forma('.forma'),
@@ -818,22 +808,30 @@ abas.forEach((b, i) => {
 $$('a[data-aba]').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); aba(a.dataset.aba); if (a.dataset.aba === 'revenda') { const so = a.dataset.freezer === 'acai'; $$('#revenda [name=Freezer]').forEach((x) => { x.checked = /açaí/.test(x.value) === so; }); } fala.scrollIntoView({ behavior: 'instant', block: 'start' }); }));
 $$('input[type="date"]').forEach((i) => { const d = new Date(); i.min = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); });
 $$('input[type="tel"]').forEach((i) => i.addEventListener('input', () => i.setCustomValidity('')));
-$$('.falar form').forEach((f) => f.addEventListener('submit', (e) => {
+const EMAIL = 'filipenoman@gmail.com';
+$$('.falar form').forEach((f) => f.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const tel = $('input[type="tel"]', f), ok = $('.ok', f);
+  const tel = $('input[type="tel"]', f), ok = $('.ok', f), bt = $('button[type="submit"]', f);
+  if (bt.disabled) return;
   if (tel.value.replace(/\D/g, '').length < 10) { tel.setCustomValidity('Coloque o telefone com DDD.'); tel.reportValidity(); return; }
-  const linhas = [f.dataset.abre, ''], vistos = new Set();
+  const dados = { _subject: `${f.dataset.assunto}: ${$('[name="Nome"]', f).value.trim()}`, _template: 'table', _captcha: 'false' }, vistos = new Set();
   [...f.elements].forEach((c) => {
     if (!c.name || vistos.has(c.name)) return;
     vistos.add(c.name);
     let v = c.type === 'checkbox' ? $$(`[name="${c.name}"]:checked`, f).map((x) => x.value).join(', ') : c.value.trim();
     if (c.type === 'date' && v) v = v.split('-').reverse().join('/');
-    if (v) linhas.push(`${c.name}: ${v}`);
+    if (v) dados[c.name] = v;
   });
-  const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(linhas.join('\n'))}`, a = document.createElement('a');
-  Object.assign(a, { href: url, target: '_blank', rel: 'noopener' });
-  document.body.append(a); a.click(); a.remove();
-  ok.hidden = false; $('a', ok).href = url;
+  if (dados['E-mail']) { dados.email = dados['E-mail']; delete dados['E-mail']; }
+  const nome = bt.textContent; bt.disabled = true; bt.textContent = 'Enviando...'; ok.hidden = true;
+  let foi = false;
+  try {
+    const r = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(dados) }), j = await r.json();
+    foi = r.ok && String(j.success) === 'true';
+  } catch (x) {}
+  bt.disabled = false; bt.textContent = nome; ok.hidden = false;
+  ok.textContent = foi ? 'Mensagem enviada. A gente responde em breve.' : 'Não deu para enviar agora. Tente de novo ou ligue para (33) 3320-5010.';
+  if (foi) f.reset();
 }));
 
 // ---------- Catálogo: setas do computador ----------

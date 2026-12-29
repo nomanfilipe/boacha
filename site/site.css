@@ -237,3 +237,7 @@ footer a{text-underline-offset:3px}
 @media (min-width:900px){.conta img.loja{height:auto;max-width:min(100%,62vh)}}
 
 .tras{isolation:isolate}
+.btn:disabled{opacity:.7;cursor:default}
+
+/* celular: contador embaixo do nome, no lugar do antigo botão */
+@media not all and (min-width:900px) and (min-aspect-ratio:1/1){.conta-s{position:absolute;left:var(--g);bottom:26px}.tipo{margin-bottom:32px}}
